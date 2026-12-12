@@ -1,0 +1,38 @@
+variable,signal,description,type,missing_pct_P24,missing_pct_P25
+ADEXPL2,communication,Provider explained things understandably (1 never-4 always),ordinal,52.4,100.0
+ADLIST2,communication,Provider listened carefully (1-4),ordinal,52.3,100.0
+ADRESP2,communication,Provider showed respect (1-4),ordinal,52.3,100.0
+ADPRTM2,communication,Provider spent enough time (1-4),ordinal,52.4,100.0
+ADINST2,communication,Provider gave specific instructions (yes/no),binary,50.9,100.0
+DLAYPM2,medication,"Delayed getting prescription medicines, year 1",binary,0.4,0.3
+AFRDPM2,medication,"Could not afford prescription medicines, year 1",binary,0.4,0.3
+RXTOTY1,medication,"Number of prescription fills incl. refills, year 1",count,0.0,0.0
+RX_FILLS_Y1,medication,"Rx fill records in Prescribed Medicines file, year 1",count,0.0,0.0
+RX_DRUGS_Y1,medication,"Distinct drugs filled, year 1",count,0.0,0.0
+RX_DAYSUP_Y1,medication,"Total days of supply (valid fills), year 1",count,49.3,50.7
+RX_COVER_Y1,medication,"Days-supply coverage proxy = days supply / (365 x drugs), capped at 1",continuous,49.3,50.7
+HAVEUS2,appointments,"Has a usual source of care, year 1",binary,1.9,2.3
+OBTOTVY1,appointments,"Office-based visits, year 1",count,0.0,0.0
+OPTOTVY1,appointments,"Outpatient visits, year 1",count,0.0,0.0
+ERTOTY1,appointments,"Emergency room visits, year 1",count,0.0,0.0
+IPDISY1,appointments,"Inpatient discharges, year 1",count,0.0,0.0
+DLAYCA2,patient_reported,"Delayed getting medical care, year 1",binary,0.5,0.4
+AFRDCA2,patient_reported,"Could not afford medical care, year 1",binary,0.4,0.3
+DLAYDN2,patient_reported,"Delayed dental care, year 1",binary,0.4,0.2
+AFRDDN2,patient_reported,"Could not afford dental care, year 1",binary,0.4,0.4
+RTHLTH2,patient_reported,Perceived health status (1 excellent-5 poor),ordinal,0.3,0.3
+MNHLTH2,patient_reported,Perceived mental health (1 excellent-5 poor),ordinal,0.4,0.3
+ADGENH2,patient_reported,"SAQ general health, adults (1-5)",ordinal,34.1,47.7
+K6SUM2,patient_reported,"Kessler-6 psychological distress score (0-24), adults",count,34.9,47.8
+PHQ22,patient_reported,"PHQ-2 depression screen score (0-6), adults",count,34.1,46.8
+UNABLE1,patient_reported,"Unable to work/school due to illness, year 1",binary,90.5,90.6
+AGEY1X,context,Age at end of year 1,continuous,0.0,0.0
+SEX,context,"Sex (1 male, 2 female)",categorical,0.0,0.0
+RACETHX,context,Race/ethnicity (5 groups),categorical,0.0,0.0
+REGIONY1,context,"Census region, year 1",categorical,0.0,0.0
+MARRYY1X,context,"Marital status, year 1",categorical,0.0,0.0
+EDUCYR,context,Years of education,continuous,6.4,6.2
+POVCATY1,context,Family income as % of poverty line (1 poor-5 high),categorical,0.0,0.0
+TTLPY1X,context,"Person total income, year 1 (negative = losses)",continuous,0.0,0.0
+INSCOVY1,context,"Insurance (1 any private, 2 public only, 3 uninsured)",categorical,0.0,0.0
+HIBPDXY1,context,Ever diagnosed with high blood pressure,binary,21.2,20.4

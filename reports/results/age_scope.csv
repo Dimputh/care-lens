@@ -1,0 +1,16 @@
+section,model,group,n,households,positives,prevalence,auroc,auroc_lo,auroc_hi,auprc,auprc_lo,auprc_hi,children_flagged,children_tp,all_flagged,all_true_pos,all_positives,all_sensitivity,all_ppv,adult_flagged,adult_true_pos,adult_positives,adult_sensitivity,adult_ppv,auroc_all_ages_model,auroc_adult_only_model,auroc_diff,auroc_diff_lo,auroc_diff_hi
+subgroup,care_gap (secondary),children <18,3246.0,1733.0,79.0,0.0243,0.6204,0.5237,0.7273,0.0997,0.0452,0.2178,,,,,,,,,,,,,,,,,
+subgroup,care_gap (secondary),adults 18-64,8920.0,5395.0,1038.0,0.1164,0.8019,0.7847,0.8194,0.4276,0.3962,0.4647,,,,,,,,,,,,,,,,,
+subgroup,care_gap (secondary),adults 65+,3216.0,2524.0,221.0,0.0687,0.8157,0.7846,0.8445,0.3052,0.2535,0.3753,,,,,,,,,,,,,,,,,
+subgroup,care_gap (secondary),adults 18+,12136.0,7352.0,1259.0,0.1037,0.809,0.7946,0.8232,0.4072,0.3764,0.4403,,,,,,,,,,,,,,,,,
+subgroup,care_gap (secondary),all ages,15382.0,7358.0,1338.0,0.087,0.8176,0.8011,0.8335,0.3917,0.3625,0.4216,,,,,,,,,,,,,,,,,
+subgroup,needs_care (primary),children <18,3246.0,1733.0,2308.0,0.711,0.7765,0.7569,0.7961,0.8917,0.8779,0.9068,,,,,,,,,,,,,,,,,
+subgroup,needs_care (primary),adults 18-64,8920.0,5395.0,6964.0,0.7807,0.8682,0.8601,0.8769,0.959,0.9553,0.9625,,,,,,,,,,,,,,,,,
+subgroup,needs_care (primary),adults 65+,3216.0,2524.0,3105.0,0.9655,0.945,0.9231,0.9631,0.9977,0.9966,0.9986,,,,,,,,,,,,,,,,,
+subgroup,needs_care (primary),adults 18+,12136.0,7352.0,10069.0,0.8297,0.8979,0.8918,0.904,0.9772,0.9753,0.9791,,,,,,,,,,,,,,,,,
+subgroup,needs_care (primary),all ages,15382.0,7358.0,12377.0,0.8046,0.8762,0.8695,0.8828,0.9673,0.9649,0.9697,,,,,,,,,,,,,,,,,
+flag,care_gap (secondary),A. deployed: top 15% of all ages,,,,,,,,,,,55.0,13.0,2308.0,760.0,1338.0,0.568,0.3293,2253.0,747.0,1259.0,0.5933,0.3316,,,,,
+flag,care_gap (secondary),"B. adults only, same number of slots",,,,,,,,,,,0.0,0.0,2308.0,755.0,1338.0,0.5643,0.3271,2308.0,755.0,1259.0,0.5997,0.3271,,,,,
+flag,care_gap (secondary),"C. adults only, top 15% of adults",,,,,,,,,,,0.0,0.0,1821.0,687.0,1338.0,0.5135,0.3773,1821.0,687.0,1259.0,0.5457,0.3773,,,,,
+retrain,care_gap (secondary),adults 18+,12136.0,,,,,,,,,,,,,,,,,,,,,,0.809,0.8117,0.0027,-0.0001,0.0053
+retrain,needs_care (primary),adults 18+,12136.0,,,,,,,,,,,,,,,,,,,,,,0.8979,0.8979,-0.0,-0.001,0.0009

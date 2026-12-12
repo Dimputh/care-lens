@@ -1,0 +1,143 @@
+{
+  "rank": 61,
+  "model": "llama3.2",
+  "seconds": 37.7,
+  "model_calls": 2,
+  "attempts": [
+    {
+      "parts": {
+        "scores": "High need + gap risk, 100% likely needs care, 80% estimated chance of care gap",
+        "care_gap_reasons": "Delayed medical care because of cost in year 1, Could not afford needed prescription medicines in year 1, Delayed getting prescription medicines because of cost in year 1, Delayed dental care because of cost in year 1, Could not afford needed medical care in year 1",
+        "needs_care_reasons": "31 office visits in year 1, 38 prescription fills (incl. refills) in year 1, 14 distinct prescription drugs in year 1, 4 outpatient visits in year 1, Depression screen (PHQ-2) score 5 of 6"
+      },
+      "issues": [
+        "CRITICAL v2_flag_missing: scores must say the patient is flagged for review"
+      ]
+    },
+    {
+      "parts": {
+        "scores": "High need + gap risk, 100% likely needs care, 80% estimated chance of care gap, flagged for review",
+        "care_gap_reasons": "Delayed medical care because of cost in year 1, Could not afford needed prescription medicines in year 1, Delayed getting prescription medicines because of cost in year 1, Delayed dental care because of cost in year 1, Could not afford needed medical care in year 1",
+        "needs_care_reasons": "31 office visits in year 1, 38 prescription fills (incl. refills) in year 1, 14 distinct prescription drugs in year 1, 4 outpatient visits in year 1, Depression screen (PHQ-2) score 5 of 6"
+      },
+      "issues": []
+    }
+  ],
+  "facts_given_to_ai": "Priority group: High need + gap risk\nNeeds-care model: 100% estimated chance of using care next year (likely needs care)\nCare-gap model: 80% estimated chance of a care gap next year (flagged for review)\n\nFacts that RAISE the care-gap score:\n- Delayed medical care because of cost in year 1\n- Could not afford needed prescription medicines in year 1\n- Delayed getting prescription medicines because of cost in year 1\n- Delayed dental care because of cost in year 1\n- Could not afford needed medical care in year 1\nFacts that LOWER the care-gap score:\n- (none)\nFacts that RAISE the needs-care score:\n- 31 office visits in year 1\n- 38 prescription fills (incl. refills) in year 1\n- 14 distinct prescription drugs in year 1\n- 4 outpatient visits in year 1\n- Depression screen (PHQ-2) score 5 of 6 (positive screen)\nFacts that LOWER the needs-care score:\n- (none)",
+  "note": {
+    "DUPERSID": "2465264101",
+    "risk": 0.7975,
+    "risk_percentile": 99.5,
+    "generated_by": "ollama-v2:llama3.2",
+    "priority_group": "High need + gap risk",
+    "needs_care_prob": 0.9991,
+    "needs_care": 1,
+    "needs_care_call": "likely needs care",
+    "need_threshold": 0.791,
+    "care_gap_risk": 0.7975,
+    "care_gap_flag": true,
+    "gap_threshold": 0.113,
+    "summary": "High need + gap risk, 100% likely needs care, 80% estimated chance of care gap, flagged for review. Delayed medical care because of cost in year 1, Could not afford needed prescription medicines in year 1, Delayed getting prescription medicines because of cost in year 1, Delayed dental care because of cost in year 1, Could not afford needed medical care in year 1. 31 office visits in year 1, 38 prescription fills (incl. refills) in year 1, 14 distinct prescription drugs in year 1, 4 outpatient visits in year 1, Depression screen (PHQ-2) score 5 of 6.",
+    "drivers": [
+      {
+        "feature": "DLAYCA2",
+        "label": "Delayed getting medical care, year 1",
+        "value_text": "Delayed medical care because of cost in year 1",
+        "direction": "raises risk"
+      },
+      {
+        "feature": "AFRDPM2",
+        "label": "Could not afford prescription medicines, year 1",
+        "value_text": "Could not afford needed prescription medicines in year 1",
+        "direction": "raises risk"
+      },
+      {
+        "feature": "DLAYPM2",
+        "label": "Delayed getting prescription medicines, year 1",
+        "value_text": "Delayed getting prescription medicines because of cost in year 1",
+        "direction": "raises risk"
+      },
+      {
+        "feature": "DLAYDN2",
+        "label": "Delayed dental care, year 1",
+        "value_text": "Delayed dental care because of cost in year 1",
+        "direction": "raises risk"
+      },
+      {
+        "feature": "AFRDCA2",
+        "label": "Could not afford medical care, year 1",
+        "value_text": "Could not afford needed medical care in year 1",
+        "direction": "raises risk"
+      }
+    ],
+    "need_drivers": [
+      {
+        "feature": "OBTOTVY1",
+        "label": "Office-based visits, year 1",
+        "value_text": "31 office visits in year 1",
+        "direction": "raises need"
+      },
+      {
+        "feature": "RXTOTY1",
+        "label": "Number of prescription fills incl. refills, year 1",
+        "value_text": "38 prescription fills (incl. refills) in year 1",
+        "direction": "raises need"
+      },
+      {
+        "feature": "RX_DRUGS_Y1",
+        "label": "Distinct drugs filled, year 1",
+        "value_text": "14 distinct prescription drugs in year 1",
+        "direction": "raises need"
+      },
+      {
+        "feature": "OPTOTVY1",
+        "label": "Outpatient visits, year 1",
+        "value_text": "4 outpatient visits in year 1",
+        "direction": "raises need"
+      },
+      {
+        "feature": "PHQ22",
+        "label": "PHQ-2 depression screen score (0-6), adults",
+        "value_text": "Depression screen (PHQ-2) score 5 of 6 (positive screen)",
+        "direction": "raises need"
+      }
+    ],
+    "actions": [
+      {
+        "action_id": "PRE_VISIT_COST_OUTREACH",
+        "action": "Before the expected visit, reach out about cost and access (confirm coverage, give an out-of-pocket estimate, offer financial-counseling and scheduling help)",
+        "rationale": "The needs-care model expects this patient to use care next year and the care-gap model flags a risk of delaying or being unable to afford it; the time before the expected visit is the window to remove cost and access barriers.",
+        "driver": ""
+      },
+      {
+        "action_id": "FIN_COUNSEL",
+        "action": "Refer to financial counseling (sliding-scale fees, charity care, payment plans)",
+        "rationale": "The patient reported being unable to afford needed care, or lives in a low-income household; financial counseling can reduce cost barriers before they cause missed care.",
+        "driver": "DLAYCA2"
+      },
+      {
+        "action_id": "RX_AFFORD",
+        "action": "Review medication affordability (generic substitution, 90-day/mail-order supply, manufacturer or pharmacy patient-assistance programs)",
+        "rationale": "The patient reported delaying or being unable to afford prescription medicines; cost-related non-adherence is often addressable by lowering out-of-pocket drug cost.",
+        "driver": "AFRDPM2"
+      },
+      {
+        "action_id": "DENTAL_REFER",
+        "action": "Refer to low-cost dental resources (community health center or dental school clinic)",
+        "rationale": "The patient reported delaying or being unable to afford dental care.",
+        "driver": "DLAYDN2"
+      }
+    ],
+    "urgency": "high",
+    "caveats": [
+      "Decision support only: a clinician must review this note before any action is taken.",
+      "Based on self-reported year-1 survey answers, not clinical records; drivers explain the models' scores, not the patient's causes."
+    ],
+    "generated_at": "2026-12-02T21:58:19+00:00",
+    "verification": {
+      "passed": true,
+      "score": 1.0,
+      "issues": []
+    }
+  }
+}

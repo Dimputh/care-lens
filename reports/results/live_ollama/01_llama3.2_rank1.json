@@ -1,0 +1,48 @@
+{
+  "DUPERSID": "2466389102",
+  "risk": 0.9297,
+  "risk_percentile": 100.0,
+  "generated_by": "ollama:llama3.2",
+  "priority_group": "High need + gap risk",
+  "needs_care_prob": 0.8909,
+  "needs_care": 1,
+  "needs_care_call": "likely needs care",
+  "need_threshold": 0.791,
+  "care_gap_risk": 0.9297,
+  "care_gap_flag": true,
+  "gap_threshold": 0.113,
+  "summary": "High need + gap risk. Needs care: 89% probability of using any care next year, yes call. Care gap risk: 93% probability of delayed or unaffordable care/medicines next year, flagged. Main care-gap drivers: delayed getting medical care, could not afford prescription medicines, serious psychological distress. Main needs-care drivers: no usual source of care, being uninsured.",
+  "drivers": [
+    {
+      "feature": "DLAYCA2",
+      "label": "Delayed getting medical care, year 1",
+      "value_text": "Delayed medical care because of cost in year 1",
+      "direction": "raises risk"
+    }
+  ],
+  "need_drivers": [],
+  "actions": [
+    {
+      "action_id": "2",
+      "action": "Refer to social services for assistance with medical costs",
+      "rationale": "Refer to social services for assistance with medical costs",
+      "driver": "DLAYCA2"
+    }
+  ],
+  "urgency": "high",
+  "caveats": [
+    "This is decision support requiring clinician review. The model's scores are based on self-reported survey data and explain the models' scores rather than the patient's causes.",
+    "The patient's demographic background factors (age, sex, race/ethnicity, region, marital status, education) drive the score."
+  ],
+  "generated_at": "2026-12-02T18:18:39+00:00",
+  "verification": {
+    "passed": false,
+    "score": 0.6,
+    "issues": [
+      "minor no_need_drivers: note cites no needs-care drivers",
+      "minor missing_priority_action: expected PRE_VISIT_COST_OUTREACH for 'High need + gap risk'",
+      "CRITICAL unknown_action: 2 is not in the playbook",
+      "minor summary_length: 5 sentences (expected 2-3)"
+    ]
+  }
+}

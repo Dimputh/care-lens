@@ -1,0 +1,25 @@
+{
+  "best_model": "rf",
+  "best_non_lr": "rf",
+  "gap_vs_lr": 0.0031999999999999806,
+  "tie_margin": 0.005,
+  "chosen": "lr",
+  "chosen_params": {
+    "C": 0.01
+  },
+  "paired": {
+    "model": "rf",
+    "vs": "lr",
+    "folds_better": 4,
+    "mean_fold_auroc_diff": 0.0032389534089437566,
+    "sd_fold_auroc_diff": 0.009123073802561285,
+    "pooled_oof_auroc_diff": 0.002868201113817359,
+    "boot_ci_lo": -0.0018439108565599992,
+    "boot_ci_hi": 0.008205543908257012
+  },
+  "top2": [
+    "rf",
+    "xgb"
+  ],
+  "analysis_seconds": 626.8
+}

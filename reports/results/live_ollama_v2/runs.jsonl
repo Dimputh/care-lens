@@ -1,0 +1,10 @@
+{"rank": 1, "patient_id": "2466389102", "model": "llama3.2", "seconds": 22.6, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 2, "patient_id": "2461213101", "model": "llama3.2", "seconds": 64.4, "attempts": 3, "generated_by": "ollama-v2:llama3.2", "verifier_passed": false, "issues": ["CRITICAL v2_reasons: needs_care_reasons must copy at least 2 raising fact(s) word for word", "CRITICAL v2_extra_words: needs_care_reasons has words that are not in the listed facts: could not afford needed prescription medicines in year 1 delayed getting prescription. Copy the facts exactly and add nothing else"]}
+{"rank": 3, "patient_id": "2460920101", "model": "llama3.2", "seconds": 24.1, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 4, "patient_id": "2571030101", "model": "llama3.2", "seconds": 17.9, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 5, "patient_id": "2572488101", "model": "llama3.2", "seconds": 22.2, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 6, "patient_id": "2466447101", "model": "llama3.2", "seconds": 21.2, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 7, "patient_id": "2465165101", "model": "llama3.2", "seconds": 16.9, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 8, "patient_id": "2579642101", "model": "llama3.2", "seconds": 20.3, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 9, "patient_id": "2460845102", "model": "llama3.2", "seconds": 39.4, "attempts": 2, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 10, "patient_id": "2462114102", "model": "llama3.2", "seconds": 17.7, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}

@@ -1,0 +1,68 @@
+{
+  "model": "lr",
+  "params": {
+    "C": 0.01
+  },
+  "features": [
+    "DLAYPM2",
+    "AFRDPM2",
+    "RXTOTY1",
+    "RX_DRUGS_Y1",
+    "RX_DAYSUP_Y1",
+    "RX_COVER_Y1",
+    "HAVEUS2",
+    "OBTOTVY1",
+    "OPTOTVY1",
+    "ERTOTY1",
+    "IPDISY1",
+    "DLAYCA2",
+    "AFRDCA2",
+    "DLAYDN2",
+    "AFRDDN2",
+    "RTHLTH2",
+    "MNHLTH2",
+    "ADGENH2",
+    "K6SUM2",
+    "PHQ22",
+    "AGEY1X",
+    "SEX",
+    "RACETHX",
+    "REGIONY1",
+    "MARRYY1X",
+    "EDUCYR",
+    "POVCATY1",
+    "TTLPY1X",
+    "INSCOVY1",
+    "HIBPDXY1",
+    "AGE_CHILD",
+    "AGE_65PLUS"
+  ],
+  "cv": {
+    "auroc": 0.8177,
+    "auroc_sd": 0.0159,
+    "auprc": 0.3945,
+    "auprc_sd": 0.026,
+    "brier": 0.0649,
+    "brier_sd": 0.0015,
+    "prevalence": 0.087,
+    "prevalence_sd": 0.0002,
+    "auroc_weighted": 0.8151,
+    "auroc_weighted_sd": 0.0218,
+    "pooled_oof": {
+      "auroc": 0.8176,
+      "auprc": 0.3917,
+      "brier": 0.0649,
+      "prevalence": 0.087
+    },
+    "auroc_95ci_cluster_bootstrap": [
+      0.8007,
+      0.8323
+    ]
+  },
+  "threshold": 0.112950066266801,
+  "flag_rate": 0.15,
+  "n": 15382,
+  "positives": 1338,
+  "cv_scheme": "StratifiedGroupKFold(n_splits=5, groups=DUID, seed=42)",
+  "trained_at": "2026-12-09T10:23:46"
+}

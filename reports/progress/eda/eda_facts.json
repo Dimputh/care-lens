@@ -1,0 +1,257 @@
+{
+  "by_panel": {
+    "24": {
+      "n": 9483,
+      "positives": 857,
+      "prev_pct": 9.0
+    },
+    "25": {
+      "n": 5899,
+      "positives": 481,
+      "prev_pct": 8.2
+    }
+  },
+  "label_components_pct": {
+    "DLAYCA4": 6.5,
+    "AFRDCA4": 3.7,
+    "DLAYPM4": 2.8,
+    "AFRDPM4": 2.4,
+    "OBTOTVY2": 696.1,
+    "OPTOTVY2": 94.6,
+    "ERTOTY2": 18.1,
+    "IPDISY2": 8.1,
+    "RXTOTY2": 1094.9
+  },
+  "persistence": {
+    "gap_y1_pct": 11.4,
+    "prev_if_no_gap_y1": 4.8,
+    "prev_if_gap_y1": 39.1,
+    "n_gap_y1": 1743,
+    "share_of_y2_cases_new": 49.0
+  },
+  "by_group": {
+    "INSCOVY1": {
+      "Any private": {
+        "n": 8995,
+        "prev_pct": 7.2
+      },
+      "Public only": {
+        "n": 5213,
+        "prev_pct": 8.2
+      },
+      "Uninsured": {
+        "n": 1174,
+        "prev_pct": 22.4
+      }
+    },
+    "POVCATY1": {
+      "Poor": {
+        "n": 2674,
+        "prev_pct": 11.3
+      },
+      "Near poor": {
+        "n": 737,
+        "prev_pct": 13.2
+      },
+      "Low income": {
+        "n": 2057,
+        "prev_pct": 11.4
+      },
+      "Middle": {
+        "n": 4275,
+        "prev_pct": 9.9
+      },
+      "High": {
+        "n": 5639,
+        "prev_pct": 5.0
+      }
+    },
+    "RTHLTH2": {
+      "Excellent": {
+        "n": 4305,
+        "prev_pct": 4.8
+      },
+      "Very good": {
+        "n": 5003,
+        "prev_pct": 7.2
+      },
+      "Good": {
+        "n": 4182,
+        "prev_pct": 10.3
+      },
+      "Fair": {
+        "n": 1486,
+        "prev_pct": 17.4
+      },
+      "Poor": {
+        "n": 357,
+        "prev_pct": 22.7
+      }
+    },
+    "HAVEUS2": {
+      "No usual source": {
+        "n": 3618,
+        "prev_pct": 12.2
+      },
+      "Has usual source": {
+        "n": 11450,
+        "prev_pct": 7.7
+      }
+    },
+    "AGE_GRP": {
+      "0-17": {
+        "n": 3246,
+        "prev_pct": 2.4
+      },
+      "18-34": {
+        "n": 2901,
+        "prev_pct": 11.2
+      },
+      "35-49": {
+        "n": 2786,
+        "prev_pct": 11.3
+      },
+      "50-64": {
+        "n": 3233,
+        "prev_pct": 12.3
+      },
+      "65+": {
+        "n": 3216,
+        "prev_pct": 6.9
+      }
+    }
+  },
+  "adults_pct": 78.9,
+  "rx": {
+    "any_fill_pct": 62.2,
+    "median_fills_users": 9.0,
+    "fills_vs_RXTOTY1_corr": 1.0,
+    "users_missing_daysup_pct": 19.3,
+    "h213a_fill_rows": 293125,
+    "h213a_start_month_suppressed_pct": 66.6,
+    "h213a_daysup_invalid_pct": 29.0,
+    "h220a_fill_rows": 279755,
+    "h220a_start_month_suppressed_pct": 65.2,
+    "h220a_daysup_invalid_pct": 28.6
+  },
+  "missing_top": [
+    {
+      "variable": "ADEXPL2",
+      "signal": "communication",
+      "missing_pct_P24": 52.4,
+      "missing_pct_P25": 100.0
+    },
+    {
+      "variable": "ADLIST2",
+      "signal": "communication",
+      "missing_pct_P24": 52.3,
+      "missing_pct_P25": 100.0
+    },
+    {
+      "variable": "ADRESP2",
+      "signal": "communication",
+      "missing_pct_P24": 52.3,
+      "missing_pct_P25": 100.0
+    },
+    {
+      "variable": "ADPRTM2",
+      "signal": "communication",
+      "missing_pct_P24": 52.4,
+      "missing_pct_P25": 100.0
+    },
+    {
+      "variable": "ADINST2",
+      "signal": "communication",
+      "missing_pct_P24": 50.9,
+      "missing_pct_P25": 100.0
+    },
+    {
+      "variable": "UNABLE1",
+      "signal": "patient_reported",
+      "missing_pct_P24": 90.5,
+      "missing_pct_P25": 90.6
+    },
+    {
+      "variable": "RX_COVER_Y1",
+      "signal": "medication",
+      "missing_pct_P24": 49.3,
+      "missing_pct_P25": 50.7
+    },
+    {
+      "variable": "RX_DAYSUP_Y1",
+      "signal": "medication",
+      "missing_pct_P24": 49.3,
+      "missing_pct_P25": 50.7
+    },
+    {
+      "variable": "K6SUM2",
+      "signal": "patient_reported",
+      "missing_pct_P24": 34.9,
+      "missing_pct_P25": 47.8
+    },
+    {
+      "variable": "ADGENH2",
+      "signal": "patient_reported",
+      "missing_pct_P24": 34.1,
+      "missing_pct_P25": 47.7
+    }
+  ],
+  "communication_p24": {
+    "answered_n": 4517,
+    "prev_if_good_comm": 9.2,
+    "prev_if_poor_comm": 14.9,
+    "n_poor_comm": 846
+  },
+  "signal_auroc_pooled": {
+    "appointments": [
+      0.611,
+      0.02
+    ],
+    "medication": [
+      0.644,
+      0.014
+    ],
+    "patient_reported": [
+      0.783,
+      0.012
+    ],
+    "context only": [
+      0.687,
+      0.017
+    ],
+    "all four signals + context": [
+      0.803,
+      0.014
+    ]
+  },
+  "signal_auroc_p24": {
+    "appointments": [
+      0.612,
+      0.024
+    ],
+    "communication": [
+      0.571,
+      0.014
+    ],
+    "medication": [
+      0.636,
+      0.041
+    ],
+    "patient_reported": [
+      0.785,
+      0.02
+    ],
+    "context only": [
+      0.684,
+      0.031
+    ],
+    "all four signals + context": [
+      0.797,
+      0.021
+    ],
+    "all minus communication": [
+      0.799,
+      0.022
+    ]
+  }
+}

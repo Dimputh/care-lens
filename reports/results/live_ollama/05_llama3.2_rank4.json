@@ -1,0 +1,74 @@
+{
+  "DUPERSID": "2571030101",
+  "risk": 0.8969,
+  "risk_percentile": 100.0,
+  "generated_by": "ollama:llama3.2",
+  "priority_group": "High need + gap risk",
+  "needs_care_prob": 0.9977,
+  "needs_care": 1,
+  "needs_care_call": "likely needs care",
+  "need_threshold": 0.791,
+  "care_gap_risk": 0.8969,
+  "care_gap_flag": true,
+  "gap_threshold": 0.113,
+  "summary": "High need + gap risk. 99.77% chance of using care next year and care-gap flag. 15% of patients in this priority group are flagged for a care-gap. The main care-gap drivers are delayed getting prescription medicines, could not afford prescription medicines, and delayed getting medical care. The main needs-care drivers are prescription fills, office visits, and medication days-supply coverage. The suggested actions are to reach out about cost and access before the expected visit.",
+  "drivers": [
+    {
+      "feature": "DLAYPM2",
+      "label": "Delayed getting prescription medicines",
+      "value_text": "Delayed getting prescription medicines because of cost in year 1",
+      "direction": "raises risk"
+    },
+    {
+      "feature": "AFRDPM2",
+      "label": "Could not afford prescription medicines",
+      "value_text": "Could not afford needed prescription medicines in year 1",
+      "direction": "raises risk"
+    },
+    {
+      "feature": "DLAYCA2",
+      "label": "Delayed getting medical care",
+      "value_text": "Delayed medical care because of cost in year 1",
+      "direction": "raises risk"
+    },
+    {
+      "feature": "DLAYDN2",
+      "label": "Delayed dental care",
+      "value_text": "Delayed dental care because of cost in year 1",
+      "direction": "raises risk"
+    },
+    {
+      "feature": "INSCOVY1",
+      "label": "Insurance (1 any private, 2 public only, 3 uninsured)",
+      "value_text": "Uninsured",
+      "direction": "raises risk"
+    }
+  ],
+  "need_drivers": [],
+  "actions": [
+    {
+      "action_id": "PRE_VISIT_COST_OUTREACH",
+      "action": "Before the expected visit, reach out about cost and access (confirm coverage, give an out-of-pocket estimate, offer financial-counseling and scheduling help)",
+      "rationale": "The needs-care model expects this patient to use care next year and the care-gap model flags a risk of delaying or being unable to afford it; the time before the expected visit is the window to remove cost and access barriers.",
+      "driver": ""
+    }
+  ],
+  "urgency": "high",
+  "caveats": [
+    "The needs-care model expects this patient to use care next year and the care-gap model flags a risk of delaying or being unable to afford it; the time before the expected visit is the window to remove cost and access barriers."
+  ],
+  "generated_at": "2026-12-02T19:19:22+00:00",
+  "verification": {
+    "passed": true,
+    "score": 0.65,
+    "issues": [
+      "minor no_need_drivers: note cites no needs-care drivers",
+      "minor driver_label_mismatch: DLAYPM2: 'Delayed getting prescription medicines'",
+      "minor driver_label_mismatch: AFRDPM2: 'Could not afford prescription medicines'",
+      "minor driver_label_mismatch: DLAYCA2: 'Delayed getting medical care'",
+      "minor driver_label_mismatch: DLAYDN2: 'Delayed dental care'",
+      "minor no_actions: flagged patient has no driver-based action",
+      "minor summary_length: 6 sentences (expected 2-3)"
+    ]
+  }
+}

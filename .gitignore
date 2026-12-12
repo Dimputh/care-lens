@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Raw MEPS downloads (~900 MB; re-download from AHRQ, see datasets/DATASETS.md)
+datasets/
+useless dataset/
+# Intermediate parquet conversions of the MEPS files (~66 MB). Rebuildable from datasets/;
+# keep a copy locally because src/build_dataset.py reads them.
+data/interim/
+# CSV duplicate of the analytic parquet
+data/processed/care_lens_analytic.csv
+
+# Model/tooling caches
+catboost_info/
+reports/results/model_cache/
+*.log
+
+# Office lock files / OS cruft
+~$*
+.DS_Store
+Thumbs.db
+
+# Not published (shared deployment repo): reports, slides, papers, working notes
+ppt/
+research papers/
+extra papers/
+*.pdf
+reports/final/
+reports/lazy_sweep_v0_prelim/
+*.pkl
+*.pptx
+*.docx
+
+# Final report and slides are published
+!final_end project/*.pdf

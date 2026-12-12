@@ -1,0 +1,14 @@
+[theme]
+base = "light"
+primaryColor = "#B8860B"          # darker UMBC-style gold: passes 3:1 for widget accents on white
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F3EE"
+textColor = "#111111"
+font = "sans serif"
+
+[server]
+headless = true
+runOnSave = false
+
+[browser]
+gatherUsageStats = false

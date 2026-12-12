@@ -1,0 +1,50 @@
+{
+  "DUPERSID": "2460920101",
+  "risk": 0.8998,
+  "risk_percentile": 100.0,
+  "generated_by": "ollama:llama3.2",
+  "priority_group": "High need + gap risk",
+  "needs_care_prob": 0.9982,
+  "needs_care": 1,
+  "needs_care_call": "likely needs care",
+  "need_threshold": 0.791,
+  "care_gap_risk": 0.8998,
+  "care_gap_flag": true,
+  "gap_threshold": 0.113,
+  "summary": "High need + gap risk. Needs-care probability: 100%. Care-gap risk: 90% (flagged). Main care-gap drivers: delayed getting prescription medicines, could not afford prescription medicines, delayed getting medical care. Main needs-care drivers: prescription fills, office visits, distinct drugs filled, depression screen score. The suggested actions address these drivers: before the expected visit, reach out about cost and access.",
+  "drivers": [
+    {
+      "feature": "DLAYPM2",
+      "label": "Delayed getting prescription medicines (yr 1)",
+      "value_text": "Delayed getting prescription medicines because of cost in year 1",
+      "direction": "raises risk"
+    }
+  ],
+  "need_drivers": [],
+  "actions": [
+    {
+      "action_id": "PRE_VISIT_COST_OUTREACH",
+      "action": "Before the expected visit, reach out about cost and access (confirm coverage, give an out-of-pocket estimate, offer financial-counseling and scheduling help)",
+      "rationale": "The needs-care model expects this patient to use care next year and the care-gap model flags a risk of delaying or being unable to afford it; the time before the expected visit is the window to remove cost and access barriers.",
+      "driver": ""
+    }
+  ],
+  "urgency": "high",
+  "caveats": [
+    "The needs-care outputs were unavailable. The patient is uninsured and has a low income. The patient is 54 years old, female, and non-Hispanic White. The patient is married and has 12 years of education. The patient has a poor self-rated health and a good self-rated mental health. The patient has a Kessler-6 distress score of 16 of 24. The patient has a PHQ-2 depression pre-screen score of 6 of 6. The patient is 54 years old, and the patient is not 65 or older.",
+    "The value '65' is not supported in the context of age. The context notes are empty."
+  ],
+  "generated_at": "2026-12-02T19:02:38+00:00",
+  "verification": {
+    "passed": false,
+    "score": 0.3,
+    "issues": [
+      "minor no_need_drivers: note cites no needs-care drivers",
+      "minor driver_label_mismatch: DLAYPM2: 'Delayed getting prescription medicines (yr 1)'",
+      "minor no_actions: flagged patient has no driver-based action",
+      "minor summary_length: 6 sentences (expected 2-3)",
+      "CRITICAL unsupported_number: '65' in caveat[0]",
+      "CRITICAL unsupported_number: '65' in caveat[1]"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+# CARE-Lens - versions as installed and tested (Python 3.13.14, Windows 11), 2026-10-07
+# Core data + modeling
+pandas==3.0.3
+numpy==2.4.6
+pyarrow==25.0.1
+scikit-learn==1.9.0
+scipy==1.17.1
+lightgbm==4.7.0
+xgboost==3.4.1
+catboost==1.2.10
+optuna==5.0.0
+joblib==1.5.3
+# Raw MEPS .xlsx -> parquet (src/convert_meps.py; calamine engine, openpyxl fallback)
+python-calamine==0.8.2
+openpyxl==3.1.5
+# Explainability + figures
+shap==0.52.0
+matplotlib==3.10.9
+# Dashboard
+streamlit==1.65.0
+plotly==7.1.0
+# GenAI review notes (optional: without ANTHROPIC_API_KEY the agent uses its offline fallback)
+anthropic==1.5.0
+# Tests
+pytest==9.0.3
+# Report/deck builders and the LazyPredict comparison (optional)
+python-pptx==1.0.2
+lxml==6.1.3
+lazypredict==0.3.0

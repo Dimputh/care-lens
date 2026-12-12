@@ -1,0 +1,10 @@
+{
+  "model": "lr",
+  "model_trained_at": "2026-12-09T10:23:46",
+  "threshold": 0.112950066266801,
+  "nominal_flag_rate": 0.15,
+  "n": 15382,
+  "n_boot": 1000,
+  "runtime_sec": 75.3,
+  "note": "Unweighted (sample) estimates; bootstrap resamples households (DUID) within subgroup."
+}

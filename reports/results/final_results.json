@@ -1,0 +1,1449 @@
+{
+  "generated_at": "2026-12-09T10:30:13",
+  "rows": [
+    {
+      "section": "Dataset",
+      "metric": "Persons",
+      "value": 15382,
+      "source": "data/processed/cleaning_log.json",
+      "key": "final_persons"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Households",
+      "value": 7358,
+      "source": "data/processed/cleaning_log.json",
+      "key": "households"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Care-gap cases (CARE_GAP_Y2=1)",
+      "value": 1338,
+      "source": "data/processed/cleaning_log.json",
+      "key": "positives"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Care-gap prevalence",
+      "value": 0.087,
+      "source": "data/processed/cleaning_log.json",
+      "key": "prevalence"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Care-gap prevalence, survey-weighted",
+      "value": 0.0768,
+      "source": "data/processed/cleaning_log.json",
+      "key": "weighted_prevalence"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Used care in year 2 (USES_CARE_Y2=1)",
+      "value": 12377,
+      "source": "data/processed/cleaning_log.json",
+      "key": "uses_care_y2"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Needs-care rate",
+      "value": 0.8046,
+      "source": "data/processed/cleaning_log.json",
+      "key": "uses_care_rate"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Needs-care rate, survey-weighted",
+      "value": 0.8123,
+      "source": "data/processed/cleaning_log.json",
+      "key": "uses_care_weighted_rate"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Columns in analytic dictionary",
+      "value": 37,
+      "source": "data/processed/cleaning_log.json",
+      "key": "n_features"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Panel 24 persons",
+      "value": 9483,
+      "source": "reports/progress/eda/eda_facts.json",
+      "key": "by_panel.24.n"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Panel 24 care-gap prevalence (%)",
+      "value": 9.0,
+      "source": "reports/progress/eda/eda_facts.json",
+      "key": "by_panel.24.prev_pct"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Panel 25 persons",
+      "value": 5899,
+      "source": "reports/progress/eda/eda_facts.json",
+      "key": "by_panel.25.n"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Panel 25 care-gap prevalence (%)",
+      "value": 8.2,
+      "source": "reports/progress/eda/eda_facts.json",
+      "key": "by_panel.25.prev_pct"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Adults (18+) share (%)",
+      "value": 78.9,
+      "source": "reports/progress/eda/eda_facts.json",
+      "key": "adults_pct"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Year-2 gap rate if year-1 gap (%)",
+      "value": 39.1,
+      "source": "reports/progress/eda/eda_facts.json",
+      "key": "persistence.prev_if_gap_y1"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Year-2 gap rate if no year-1 gap (%)",
+      "value": 4.8,
+      "source": "reports/progress/eda/eda_facts.json",
+      "key": "persistence.prev_if_no_gap_y1"
+    },
+    {
+      "section": "Dataset",
+      "metric": "Share of year-2 gap cases that are new (%)",
+      "value": 49.0,
+      "source": "reports/progress/eda/eda_facts.json",
+      "key": "persistence.share_of_y2_cases_new"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "Model",
+      "value": "lr",
+      "source": "artifacts/need_meta.json",
+      "key": "model"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "LR C",
+      "value": 0.01,
+      "source": "artifacts/need_meta.json",
+      "key": "params.C"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "Features",
+      "value": 32,
+      "source": "artifacts/need_meta.json",
+      "key": "len(features)"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "n",
+      "value": 15382,
+      "source": "artifacts/need_meta.json",
+      "key": "n"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "Positives",
+      "value": 12377,
+      "source": "artifacts/need_meta.json",
+      "key": "positives"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "CV AUROC (mean of 5 folds)",
+      "value": 0.8762,
+      "source": "artifacts/need_meta.json",
+      "key": "cv.auroc"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "CV AUROC SD",
+      "value": 0.0049,
+      "source": "artifacts/need_meta.json",
+      "key": "cv.auroc_sd"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "AUROC 95% CI low (household bootstrap)",
+      "value": 0.8698,
+      "source": "artifacts/need_meta.json",
+      "key": "cv.auroc_95ci_cluster_bootstrap.0"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "AUROC 95% CI high (household bootstrap)",
+      "value": 0.8828,
+      "source": "artifacts/need_meta.json",
+      "key": "cv.auroc_95ci_cluster_bootstrap.1"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "Pooled OOF AUROC",
+      "value": 0.8762,
+      "source": "artifacts/need_meta.json",
+      "key": "cv.pooled_oof.auroc"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "CV AUPRC",
+      "value": 0.9673,
+      "source": "artifacts/need_meta.json",
+      "key": "cv.auprc"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "CV Brier",
+      "value": 0.107,
+      "source": "artifacts/need_meta.json",
+      "key": "cv.brier"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "Survey-weighted AUROC",
+      "value": 0.8652,
+      "source": "artifacts/need_meta.json",
+      "key": "cv.auroc_weighted"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "Cross-panel AUROC P24->P25",
+      "value": 0.8769,
+      "source": "artifacts/need_meta.json",
+      "key": "cross_panel_auroc.P24->P25"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "Cross-panel AUROC P25->P24",
+      "value": 0.8714,
+      "source": "artifacts/need_meta.json",
+      "key": "cross_panel_auroc.P25->P24"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "Decision threshold (Youden J)",
+      "value": 0.7909963217190532,
+      "source": "artifacts/need_meta.json",
+      "key": "decision_threshold"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "At Youden: sensitivity",
+      "value": 0.7464,
+      "source": "artifacts/need_meta.json",
+      "key": "at_threshold.sensitivity"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "At Youden: specificity",
+      "value": 0.8519,
+      "source": "artifacts/need_meta.json",
+      "key": "at_threshold.specificity"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "At Youden: PPV",
+      "value": 0.954,
+      "source": "artifacts/need_meta.json",
+      "key": "at_threshold.ppv"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "At Youden: NPV",
+      "value": 0.4492,
+      "source": "artifacts/need_meta.json",
+      "key": "at_threshold.npv"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "At Youden: predicted yes (%)",
+      "value": 63.0,
+      "source": "artifacts/need_meta.json",
+      "key": "at_threshold.predicted_yes_pct"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "Best other config vs chosen LR",
+      "value": null,
+      "source": "artifacts/need_meta.json",
+      "key": "best_vs_lr_auroc_diff"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "Candidate AUROC: lr {'C': 0.01}",
+      "value": 0.8762,
+      "source": "reports/results/need_model_compare.csv",
+      "key": "config==\"lr {'C': 0.01}\" -> auroc"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "Candidate AUROC: lr {'C': 0.1}",
+      "value": 0.8762,
+      "source": "reports/results/need_model_compare.csv",
+      "key": "config==\"lr {'C': 0.1}\" -> auroc"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "Candidate AUROC: lr {'C': 1.0}",
+      "value": 0.8761,
+      "source": "reports/results/need_model_compare.csv",
+      "key": "config==\"lr {'C': 1.0}\" -> auroc"
+    },
+    {
+      "section": "Primary model: needs care in year 2",
+      "metric": "Candidate AUROC: lgbm",
+      "value": 0.8752,
+      "source": "reports/results/need_model_compare.csv",
+      "key": "config=='lgbm' -> auroc"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "Model",
+      "value": "lr",
+      "source": "artifacts/model_meta.json",
+      "key": "model"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "LR C",
+      "value": 0.01,
+      "source": "artifacts/model_meta.json",
+      "key": "params.C"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "n",
+      "value": 15382,
+      "source": "artifacts/model_meta.json",
+      "key": "n"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "Positives",
+      "value": 1338,
+      "source": "artifacts/model_meta.json",
+      "key": "positives"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "CV AUROC (mean of 5 folds)",
+      "value": 0.8177,
+      "source": "artifacts/model_meta.json",
+      "key": "cv.auroc"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "CV AUROC SD",
+      "value": 0.0159,
+      "source": "artifacts/model_meta.json",
+      "key": "cv.auroc_sd"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "AUROC 95% CI low (household bootstrap)",
+      "value": 0.8007,
+      "source": "artifacts/model_meta.json",
+      "key": "cv.auroc_95ci_cluster_bootstrap.0"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "AUROC 95% CI high (household bootstrap)",
+      "value": 0.8323,
+      "source": "artifacts/model_meta.json",
+      "key": "cv.auroc_95ci_cluster_bootstrap.1"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "Pooled OOF AUROC",
+      "value": 0.8176,
+      "source": "artifacts/model_meta.json",
+      "key": "cv.pooled_oof.auroc"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "CV AUPRC",
+      "value": 0.3945,
+      "source": "artifacts/model_meta.json",
+      "key": "cv.auprc"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "CV Brier",
+      "value": 0.0649,
+      "source": "artifacts/model_meta.json",
+      "key": "cv.brier"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "Survey-weighted AUROC",
+      "value": 0.8151,
+      "source": "artifacts/model_meta.json",
+      "key": "cv.auroc_weighted"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "Review threshold (top 15%)",
+      "value": 0.112950066266801,
+      "source": "artifacts/model_meta.json",
+      "key": "threshold"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "Flag rate",
+      "value": 0.15,
+      "source": "artifacts/model_meta.json",
+      "key": "flag_rate"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "Cross-panel AUROC P24->P25 (LR)",
+      "value": 0.8218270660131125,
+      "source": "reports/results/model_cross_panel.csv",
+      "key": "model=='lr' and train_panel==24 and test_panel==25 -> auroc"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "Cross-panel P24->P25 CI low",
+      "value": 0.7970297454302732,
+      "source": "reports/results/model_cross_panel.csv",
+      "key": "model=='lr' and train_panel==24 and test_panel==25 -> auroc_ci_lo"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "Cross-panel P24->P25 CI high",
+      "value": 0.8456072365508096,
+      "source": "reports/results/model_cross_panel.csv",
+      "key": "model=='lr' and train_panel==24 and test_panel==25 -> auroc_ci_hi"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "Cross-panel AUROC P25->P24 (LR)",
+      "value": 0.8132848345116025,
+      "source": "reports/results/model_cross_panel.csv",
+      "key": "model=='lr' and train_panel==25 and test_panel==24 -> auroc"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "Cross-panel P25->P24 CI low",
+      "value": 0.7930078573904147,
+      "source": "reports/results/model_cross_panel.csv",
+      "key": "model=='lr' and train_panel==25 and test_panel==24 -> auroc_ci_lo"
+    },
+    {
+      "section": "Secondary model: care-gap risk",
+      "metric": "Cross-panel P25->P24 CI high",
+      "value": 0.8329051951325052,
+      "source": "reports/results/model_cross_panel.csv",
+      "key": "model=='lr' and train_panel==25 and test_panel==24 -> auroc_ci_hi"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 5%: flagged",
+      "value": 770,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.05)<1e-9 -> flagged"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 5%: sensitivity",
+      "value": 0.2974588938714499,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.05)<1e-9 -> sensitivity"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 5%: PPV",
+      "value": 0.5168831168831168,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.05)<1e-9 -> ppv"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 5%: lift",
+      "value": 5.942224292896938,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.05)<1e-9 -> lift"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 5%: reviews per case found",
+      "value": 1.9346733668341711,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.05)<1e-9 -> reviews_per_case_found"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 10%: flagged",
+      "value": 1539,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.1)<1e-9 -> flagged"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 10%: sensitivity",
+      "value": 0.4723467862481315,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.1)<1e-9 -> sensitivity"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 10%: PPV",
+      "value": 0.4106562703053931,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.1)<1e-9 -> ppv"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 10%: lift",
+      "value": 4.721012518563196,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.1)<1e-9 -> lift"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 10%: reviews per case found",
+      "value": 2.4351265822784813,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.1)<1e-9 -> reviews_per_case_found"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 15%: flagged",
+      "value": 2308,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.15)<1e-9 -> flagged"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 15%: sensitivity",
+      "value": 0.5680119581464873,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.15)<1e-9 -> sensitivity"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 15%: PPV",
+      "value": 0.3292894280762565,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.15)<1e-9 -> ppv"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 15%: lift",
+      "value": 3.785597894371433,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.15)<1e-9 -> lift"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 15%: reviews per case found",
+      "value": 3.036842105263158,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.15)<1e-9 -> reviews_per_case_found"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 20%: flagged",
+      "value": 3077,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.2)<1e-9 -> flagged"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 20%: sensitivity",
+      "value": 0.6420029895366218,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.2)<1e-9 -> sensitivity"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 20%: PPV",
+      "value": 0.27916802079948,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.2)<1e-9 -> ppv"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 20%: lift",
+      "value": 3.2093890104167424,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.2)<1e-9 -> lift"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 20%: reviews per case found",
+      "value": 3.582072176949942,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.2)<1e-9 -> reviews_per_case_found"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 30%: flagged",
+      "value": 4615,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.3)<1e-9 -> flagged"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 30%: sensitivity",
+      "value": 0.7443946188340808,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.3)<1e-9 -> sensitivity"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 30%: PPV",
+      "value": 0.2158179848320693,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.3)<1e-9 -> ppv"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 30%: lift",
+      "value": 2.481100330857168,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.3)<1e-9 -> lift"
+    },
+    {
+      "section": "Care-gap operating points (top X% reviewed)",
+      "metric": "Top 30%: reviews per case found",
+      "value": 4.633534136546184,
+      "source": "reports/results/model_thresholds.csv",
+      "key": "model=='lr' and abs(flag_rate-0.3)<1e-9 -> reviews_per_case_found"
+    },
+    {
+      "section": "Model comparison (care gap, nested grouped CV)",
+      "metric": "Best model by AUROC",
+      "value": "rf",
+      "source": "reports/results/model_decision.json",
+      "key": "best_model"
+    },
+    {
+      "section": "Model comparison (care gap, nested grouped CV)",
+      "metric": "Chosen model",
+      "value": "lr",
+      "source": "reports/results/model_decision.json",
+      "key": "chosen"
+    },
+    {
+      "section": "Model comparison (care gap, nested grouped CV)",
+      "metric": "Best minus LR AUROC (pooled OOF)",
+      "value": 0.002868201113817359,
+      "source": "reports/results/model_decision.json",
+      "key": "paired.pooled_oof_auroc_diff"
+    },
+    {
+      "section": "Model comparison (care gap, nested grouped CV)",
+      "metric": "Best minus LR: bootstrap CI low",
+      "value": -0.0018439108565599992,
+      "source": "reports/results/model_decision.json",
+      "key": "paired.boot_ci_lo"
+    },
+    {
+      "section": "Model comparison (care gap, nested grouped CV)",
+      "metric": "Best minus LR: bootstrap CI high",
+      "value": 0.008205543908257012,
+      "source": "reports/results/model_decision.json",
+      "key": "paired.boot_ci_hi"
+    },
+    {
+      "section": "Model comparison (care gap, nested grouped CV)",
+      "metric": "Tie margin",
+      "value": 0.005,
+      "source": "reports/results/model_decision.json",
+      "key": "tie_margin"
+    },
+    {
+      "section": "Model comparison (care gap, nested grouped CV)",
+      "metric": "Nested CV AUROC: Random forest",
+      "value": 0.8203,
+      "source": "reports/results/model_comparison.csv",
+      "key": "model=='rf' -> auroc"
+    },
+    {
+      "section": "Model comparison (care gap, nested grouped CV)",
+      "metric": "Nested CV AUROC: XGBoost",
+      "value": 0.8202,
+      "source": "reports/results/model_comparison.csv",
+      "key": "model=='xgb' -> auroc"
+    },
+    {
+      "section": "Model comparison (care gap, nested grouped CV)",
+      "metric": "Nested CV AUROC: CatBoost",
+      "value": 0.82,
+      "source": "reports/results/model_comparison.csv",
+      "key": "model=='catboost' -> auroc"
+    },
+    {
+      "section": "Model comparison (care gap, nested grouped CV)",
+      "metric": "Nested CV AUROC: LightGBM",
+      "value": 0.819,
+      "source": "reports/results/model_comparison.csv",
+      "key": "model=='lgbm' -> auroc"
+    },
+    {
+      "section": "Model comparison (care gap, nested grouped CV)",
+      "metric": "Nested CV AUROC: Logistic regression",
+      "value": 0.8171,
+      "source": "reports/results/model_comparison.csv",
+      "key": "model=='lr' -> auroc"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all (MAIN_FEATURES): AUROC",
+      "value": 0.8176171920068427,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all (MAIN_FEATURES)' -> auroc_pooled_oof"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "patient_reported only: AUROC",
+      "value": 0.7852687198337576,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='patient_reported only' -> auroc_pooled_oof"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "patient_reported only: delta vs all",
+      "value": -0.0323484721730849,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='patient_reported only' -> delta_auroc_vs_ref"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "patient_reported only: delta CI low",
+      "value": -0.0410970383912419,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='patient_reported only' -> delta_ci_lo"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "patient_reported only: delta CI high",
+      "value": -0.0238428240525396,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='patient_reported only' -> delta_ci_hi"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "medication only: AUROC",
+      "value": 0.6357735287643916,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='medication only' -> auroc_pooled_oof"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "medication only: delta vs all",
+      "value": -0.1818436632424509,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='medication only' -> delta_auroc_vs_ref"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "medication only: delta CI low",
+      "value": -0.2018637659593926,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='medication only' -> delta_ci_lo"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "medication only: delta CI high",
+      "value": -0.1627517775959017,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='medication only' -> delta_ci_hi"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "appointments only: AUROC",
+      "value": 0.6104054404713097,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='appointments only' -> auroc_pooled_oof"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "appointments only: delta vs all",
+      "value": -0.2072117515355327,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='appointments only' -> delta_auroc_vs_ref"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "appointments only: delta CI low",
+      "value": -0.2267949745750142,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='appointments only' -> delta_ci_lo"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "appointments only: delta CI high",
+      "value": -0.1879443688977795,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='appointments only' -> delta_ci_hi"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "context only: AUROC",
+      "value": 0.7182596688434681,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='context only' -> auroc_pooled_oof"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "context only: delta vs all",
+      "value": -0.0993575231633742,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='context only' -> delta_auroc_vs_ref"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "context only: delta CI low",
+      "value": -0.1124987918159558,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='context only' -> delta_ci_lo"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "context only: delta CI high",
+      "value": -0.0857334697886613,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='context only' -> delta_ci_hi"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus patient_reported: AUROC",
+      "value": 0.764744712219848,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus patient_reported' -> auroc_pooled_oof"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus patient_reported: delta vs all",
+      "value": -0.0528724797869945,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus patient_reported' -> delta_auroc_vs_ref"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus patient_reported: delta CI low",
+      "value": -0.0645126337801262,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus patient_reported' -> delta_ci_lo"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus patient_reported: delta CI high",
+      "value": -0.0418851092991154,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus patient_reported' -> delta_ci_hi"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus prior-gap items: AUROC",
+      "value": 0.7465858423174826,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus prior-gap items' -> auroc_pooled_oof"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus prior-gap items: delta vs all",
+      "value": -0.0710313496893597,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus prior-gap items' -> delta_auroc_vs_ref"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus prior-gap items: delta CI low",
+      "value": -0.0824124659179677,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus prior-gap items' -> delta_ci_lo"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus prior-gap items: delta CI high",
+      "value": -0.0592209500448756,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus prior-gap items' -> delta_ci_hi"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus medication: AUROC",
+      "value": 0.8113237640062685,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus medication' -> auroc_pooled_oof"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus medication: delta vs all",
+      "value": -0.0062934280005738,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus medication' -> delta_auroc_vs_ref"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus medication: delta CI low",
+      "value": -0.0093491219642749,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus medication' -> delta_ci_lo"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus medication: delta CI high",
+      "value": -0.0030399644836311,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus medication' -> delta_ci_hi"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus appointments: AUROC",
+      "value": 0.8164738177131962,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus appointments' -> auroc_pooled_oof"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus appointments: delta vs all",
+      "value": -0.0011433742936464,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus appointments' -> delta_auroc_vs_ref"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus appointments: delta CI low",
+      "value": -0.0033469683300228,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus appointments' -> delta_ci_lo"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "all minus appointments: delta CI high",
+      "value": 0.0013775429976473,
+      "source": "reports/results/ablation_table.csv",
+      "key": "model=='lr' and config=='all minus appointments' -> delta_ci_hi"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "Ablation LR params",
+      "value": {
+        "C": 0.01
+      },
+      "source": "reports/results/ablation_summary.json",
+      "key": "models.lr"
+    },
+    {
+      "section": "Signal ablation (care gap, LR)",
+      "metric": "Share of year-2 cases without a year-1 care/Rx gap",
+      "value": 0.49028400597907323,
+      "source": "reports/results/ablation_summary.json",
+      "key": "case_stats.share_of_y2_cases_without_y1_care_rx_gap"
+    },
+    {
+      "section": "Communication sub-model (Panel 24)",
+      "metric": "Panel 24, everyone: adding communication, delta AUROC",
+      "value": -0.0008557342446015,
+      "source": "reports/results/communication_table.csv",
+      "key": "population=='Panel 24, everyone' and model=='lr' and config=='MAIN + communication (P24_FEATURES)' -> delta_auroc_vs_ref"
+    },
+    {
+      "section": "Communication sub-model (Panel 24)",
+      "metric": "Panel 24, everyone: delta CI low",
+      "value": -0.0045273776132042,
+      "source": "reports/results/communication_table.csv",
+      "key": "population=='Panel 24, everyone' and model=='lr' and config=='MAIN + communication (P24_FEATURES)' -> delta_ci_lo"
+    },
+    {
+      "section": "Communication sub-model (Panel 24)",
+      "metric": "Panel 24, everyone: delta CI high",
+      "value": 0.0023435484068589,
+      "source": "reports/results/communication_table.csv",
+      "key": "population=='Panel 24, everyone' and model=='lr' and config=='MAIN + communication (P24_FEATURES)' -> delta_ci_hi"
+    },
+    {
+      "section": "Communication sub-model (Panel 24)",
+      "metric": "Panel 24, everyone: communication-only AUROC",
+      "value": 0.5673,
+      "source": "reports/results/communication_table.csv",
+      "key": "population=='Panel 24, everyone' and model=='lr' and config=='communication only' -> auroc_mean"
+    },
+    {
+      "section": "Communication sub-model (Panel 24)",
+      "metric": "Panel 24 responders, refit: adding communication, delta AUROC",
+      "value": -0.0040593027780915,
+      "source": "reports/results/communication_table.csv",
+      "key": "population=='Panel 24 responders, refit' and model=='lr' and config=='MAIN + communication (P24_FEATURES)' -> delta_auroc_vs_ref"
+    },
+    {
+      "section": "Communication sub-model (Panel 24)",
+      "metric": "Panel 24 responders, refit: delta CI low",
+      "value": -0.0115022752637086,
+      "source": "reports/results/communication_table.csv",
+      "key": "population=='Panel 24 responders, refit' and model=='lr' and config=='MAIN + communication (P24_FEATURES)' -> delta_ci_lo"
+    },
+    {
+      "section": "Communication sub-model (Panel 24)",
+      "metric": "Panel 24 responders, refit: delta CI high",
+      "value": 0.0030161907340273,
+      "source": "reports/results/communication_table.csv",
+      "key": "population=='Panel 24 responders, refit' and model=='lr' and config=='MAIN + communication (P24_FEATURES)' -> delta_ci_hi"
+    },
+    {
+      "section": "Communication sub-model (Panel 24)",
+      "metric": "Panel 24 responders, refit: communication-only AUROC",
+      "value": 0.5918,
+      "source": "reports/results/communication_table.csv",
+      "key": "population=='Panel 24 responders, refit' and model=='lr' and config=='communication only' -> auroc_mean"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Insurance: TPR range (max Uninsured / min Any private)",
+      "value": 0.273740787682486,
+      "source": "reports/results/fairness_gaps.csv",
+      "key": "attribute=='Insurance' -> tpr_range"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Insurance: AUROC range",
+      "value": 0.0133134859664542,
+      "source": "reports/results/fairness_gaps.csv",
+      "key": "attribute=='Insurance' -> auroc_range"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Race/ethnicity: TPR range (max NH other/multiple / min NH Asian only)",
+      "value": 0.1813913785744771,
+      "source": "reports/results/fairness_gaps.csv",
+      "key": "attribute=='Race/ethnicity' -> tpr_range"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Race/ethnicity: AUROC range",
+      "value": 0.044241652951706,
+      "source": "reports/results/fairness_gaps.csv",
+      "key": "attribute=='Race/ethnicity' -> auroc_range"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Poverty: TPR range (max Poor/negative / min High income)",
+      "value": 0.2711691299907258,
+      "source": "reports/results/fairness_gaps.csv",
+      "key": "attribute=='Poverty' -> tpr_range"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Poverty: AUROC range",
+      "value": 0.0563866448759481,
+      "source": "reports/results/fairness_gaps.csv",
+      "key": "attribute=='Poverty' -> auroc_range"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Sex: TPR range (max Female / min Male)",
+      "value": 0.0774002927228015,
+      "source": "reports/results/fairness_gaps.csv",
+      "key": "attribute=='Sex' -> tpr_range"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Sex: AUROC range",
+      "value": 0.0027398421206994,
+      "source": "reports/results/fairness_gaps.csv",
+      "key": "attribute=='Sex' -> auroc_range"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Age group: TPR range (max 50-64 / min 0-17)",
+      "value": 0.4920846419847086,
+      "source": "reports/results/fairness_gaps.csv",
+      "key": "attribute=='Age group' -> tpr_range"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Age group: AUROC range",
+      "value": 0.1952935690916271,
+      "source": "reports/results/fairness_gaps.csv",
+      "key": "attribute=='Age group' -> auroc_range"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Panel: TPR range (max Panel 24 (2019-20) / min Panel 25 (2020-21))",
+      "value": 0.0623652105565757,
+      "source": "reports/results/fairness_gaps.csv",
+      "key": "attribute=='Panel' -> tpr_range"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Panel: AUROC range",
+      "value": 0.0064885689796934,
+      "source": "reports/results/fairness_gaps.csv",
+      "key": "attribute=='Panel' -> auroc_range"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Children 0-17: AUROC",
+      "value": 0.6204370226185384,
+      "source": "reports/results/fairness_table.csv",
+      "key": "attribute=='Age group' and group=='0-17' -> auroc"
+    },
+    {
+      "section": "Fairness (care gap, top-15% flag)",
+      "metric": "Children 0-17: sensitivity at top-15% flag",
+      "value": 0.1645569620253164,
+      "source": "reports/results/fairness_table.csv",
+      "key": "attribute=='Age group' and group=='0-17' -> tpr"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "care_gap (secondary), children <18: auroc",
+      "value": 0.6204,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.0.auroc"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "care_gap (secondary), children <18: auroc_lo",
+      "value": 0.5237,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.0.auroc_lo"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "care_gap (secondary), children <18: auroc_hi",
+      "value": 0.7273,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.0.auroc_hi"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "care_gap (secondary), adults 65+: auroc",
+      "value": 0.8157,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.2.auroc"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "care_gap (secondary), adults 65+: auroc_lo",
+      "value": 0.7846,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.2.auroc_lo"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "care_gap (secondary), adults 65+: auroc_hi",
+      "value": 0.8445,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.2.auroc_hi"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "care_gap (secondary), adults 18+: auroc",
+      "value": 0.809,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.3.auroc"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "care_gap (secondary), adults 18+: auroc_lo",
+      "value": 0.7946,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.3.auroc_lo"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "care_gap (secondary), adults 18+: auroc_hi",
+      "value": 0.8232,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.3.auroc_hi"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "needs_care (primary), children <18: auroc",
+      "value": 0.7765,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.5.auroc"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "needs_care (primary), children <18: auroc_lo",
+      "value": 0.7569,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.5.auroc_lo"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "needs_care (primary), children <18: auroc_hi",
+      "value": 0.7961,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.5.auroc_hi"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "needs_care (primary), adults 65+: auroc",
+      "value": 0.945,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.7.auroc"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "needs_care (primary), adults 65+: auroc_lo",
+      "value": 0.9231,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.7.auroc_lo"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "needs_care (primary), adults 65+: auroc_hi",
+      "value": 0.9631,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.7.auroc_hi"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "needs_care (primary), adults 18+: auroc",
+      "value": 0.8979,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.8.auroc"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "needs_care (primary), adults 18+: auroc_lo",
+      "value": 0.8918,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.8.auroc_lo"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "needs_care (primary), adults 18+: auroc_hi",
+      "value": 0.904,
+      "source": "reports/results/age_scope.json",
+      "key": "subgroup.8.auroc_hi"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "A. deployed: top 15% of all ages: children_flagged",
+      "value": 55,
+      "source": "reports/results/age_scope.json",
+      "key": "flag.0.children_flagged"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "A. deployed: top 15% of all ages: all_ppv",
+      "value": 0.3293,
+      "source": "reports/results/age_scope.json",
+      "key": "flag.0.all_ppv"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "A. deployed: top 15% of all ages: adult_sensitivity",
+      "value": 0.5933,
+      "source": "reports/results/age_scope.json",
+      "key": "flag.0.adult_sensitivity"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "B. adults only, same number of slots: children_flagged",
+      "value": 0,
+      "source": "reports/results/age_scope.json",
+      "key": "flag.1.children_flagged"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "B. adults only, same number of slots: all_ppv",
+      "value": 0.3271,
+      "source": "reports/results/age_scope.json",
+      "key": "flag.1.all_ppv"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "B. adults only, same number of slots: adult_sensitivity",
+      "value": 0.5997,
+      "source": "reports/results/age_scope.json",
+      "key": "flag.1.adult_sensitivity"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "C. adults only, top 15% of adults: children_flagged",
+      "value": 0,
+      "source": "reports/results/age_scope.json",
+      "key": "flag.2.children_flagged"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "C. adults only, top 15% of adults: all_ppv",
+      "value": 0.3773,
+      "source": "reports/results/age_scope.json",
+      "key": "flag.2.all_ppv"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "C. adults only, top 15% of adults: adult_sensitivity",
+      "value": 0.5457,
+      "source": "reports/results/age_scope.json",
+      "key": "flag.2.adult_sensitivity"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "care_gap (secondary), adult-only retrain: auroc_diff",
+      "value": 0.0027,
+      "source": "reports/results/age_scope.json",
+      "key": "retrain.0.auroc_diff"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "care_gap (secondary), adult-only retrain: auroc_diff_lo",
+      "value": -0.0001,
+      "source": "reports/results/age_scope.json",
+      "key": "retrain.0.auroc_diff_lo"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "care_gap (secondary), adult-only retrain: auroc_diff_hi",
+      "value": 0.0053,
+      "source": "reports/results/age_scope.json",
+      "key": "retrain.0.auroc_diff_hi"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "needs_care (primary), adult-only retrain: auroc_diff",
+      "value": -0.0,
+      "source": "reports/results/age_scope.json",
+      "key": "retrain.1.auroc_diff"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "needs_care (primary), adult-only retrain: auroc_diff_lo",
+      "value": -0.001,
+      "source": "reports/results/age_scope.json",
+      "key": "retrain.1.auroc_diff_lo"
+    },
+    {
+      "section": "Age scope (all ages vs adults only)",
+      "metric": "needs_care (primary), adult-only retrain: auroc_diff_hi",
+      "value": 0.0009,
+      "source": "reports/results/age_scope.json",
+      "key": "retrain.1.auroc_diff_hi"
+    },
+    {
+      "section": "Top drivers",
+      "metric": "Care gap #1 (mean abs SHAP, non-demographic): Delayed getting medical care, year 1",
+      "value": 0.1811995581304038,
+      "source": "reports/results/shap_global_importance.csv",
+      "key": "feature=='DLAYCA2' -> mean_abs_shap"
+    },
+    {
+      "section": "Top drivers",
+      "metric": "Care gap #2 (mean abs SHAP, non-demographic): Family income as % of poverty line (1 poor-5 high)",
+      "value": 0.1414072709005935,
+      "source": "reports/results/shap_global_importance.csv",
+      "key": "feature=='POVCATY1' -> mean_abs_shap"
+    },
+    {
+      "section": "Top drivers",
+      "metric": "Care gap #3 (mean abs SHAP, non-demographic): Delayed dental care, year 1",
+      "value": 0.1232694686280825,
+      "source": "reports/results/shap_global_importance.csv",
+      "key": "feature=='DLAYDN2' -> mean_abs_shap"
+    },
+    {
+      "section": "Top drivers",
+      "metric": "Care gap #4 (mean abs SHAP, non-demographic): Perceived mental health (1 excellent-5 poor)",
+      "value": 0.091738315053867,
+      "source": "reports/results/shap_global_importance.csv",
+      "key": "feature=='MNHLTH2' -> mean_abs_shap"
+    },
+    {
+      "section": "Top drivers",
+      "metric": "Care gap #5 (mean abs SHAP, non-demographic): Office-based visits, year 1",
+      "value": 0.0754159766992311,
+      "source": "reports/results/shap_global_importance.csv",
+      "key": "feature=='OBTOTVY1' -> mean_abs_shap"
+    },
+    {
+      "section": "Top drivers",
+      "metric": "Needs care #1 (share of persons where it is the rank-1 driver): Office-based visits, year 1",
+      "value": 0.5048,
+      "source": "artifacts/need_drivers.parquet",
+      "key": "rank==1 & feature=='OBTOTVY1': count/persons"
+    },
+    {
+      "section": "Top drivers",
+      "metric": "Needs care #2 (share of persons where it is the rank-1 driver): Number of prescription fills incl. refills, year 1",
+      "value": 0.3416,
+      "source": "artifacts/need_drivers.parquet",
+      "key": "rank==1 & feature=='RXTOTY1': count/persons"
+    },
+    {
+      "section": "Top drivers",
+      "metric": "Needs care #3 (share of persons where it is the rank-1 driver): Days-supply coverage proxy = days supply / (365 x drugs), capped at 1",
+      "value": 0.0766,
+      "source": "artifacts/need_drivers.parquet",
+      "key": "rank==1 & feature=='RX_COVER_Y1': count/persons"
+    },
+    {
+      "section": "Top drivers",
+      "metric": "Needs care #4 (share of persons where it is the rank-1 driver): Outpatient visits, year 1",
+      "value": 0.0306,
+      "source": "artifacts/need_drivers.parquet",
+      "key": "rank==1 & feature=='OPTOTVY1': count/persons"
+    },
+    {
+      "section": "Top drivers",
+      "metric": "Needs care #5 (share of persons where it is the rank-1 driver): Has a usual source of care, year 1",
+      "value": 0.0183,
+      "source": "artifacts/need_drivers.parquet",
+      "key": "rank==1 & feature=='HAVEUS2': count/persons"
+    },
+    {
+      "section": "Priority groups (dashboard)",
+      "metric": "High need + gap risk",
+      "value": 1677,
+      "source": "artifacts/patient_outputs.parquet",
+      "key": "app.dashboard_data.add_priority -> priority counts"
+    },
+    {
+      "section": "Priority groups (dashboard)",
+      "metric": "Gap risk only",
+      "value": 576,
+      "source": "artifacts/patient_outputs.parquet",
+      "key": "app.dashboard_data.add_priority -> priority counts"
+    },
+    {
+      "section": "Priority groups (dashboard)",
+      "metric": "Needs care, low gap risk",
+      "value": 8006,
+      "source": "artifacts/patient_outputs.parquet",
+      "key": "app.dashboard_data.add_priority -> priority counts"
+    },
+    {
+      "section": "Priority groups (dashboard)",
+      "metric": "Low priority",
+      "value": 5123,
+      "source": "artifacts/patient_outputs.parquet",
+      "key": "app.dashboard_data.add_priority -> priority counts"
+    }
+  ],
+  "missing": [],
+  "source_modified": {
+    "artifacts/model_meta.json": "2026-12-09T10:23:46",
+    "artifacts/need_drivers.parquet": "2026-12-09T10:24:11",
+    "artifacts/need_meta.json": "2026-12-09T10:24:10",
+    "artifacts/patient_outputs.parquet": "2026-12-09T10:24:10",
+    "data/processed/cleaning_log.json": "2026-12-09T10:23:06",
+    "reports/progress/eda/eda_facts.json": "2026-12-09T10:23:31",
+    "reports/results/ablation_summary.json": "2026-12-09T10:26:56",
+    "reports/results/ablation_table.csv": "2026-12-09T10:25:09",
+    "reports/results/age_scope.json": "2026-12-09T10:30:13",
+    "reports/results/communication_table.csv": "2026-12-09T10:26:56",
+    "reports/results/fairness_gaps.csv": "2026-12-09T10:28:11",
+    "reports/results/fairness_table.csv": "2026-12-09T10:28:11",
+    "reports/results/model_comparison.csv": "2026-10-09T09:19:21",
+    "reports/results/model_cross_panel.csv": "2026-10-09T09:28:03",
+    "reports/results/model_decision.json": "2026-10-09T09:28:47",
+    "reports/results/model_thresholds.csv": "2026-12-09T10:23:46",
+    "reports/results/need_model_compare.csv": "2026-12-09T10:24:10",
+    "reports/results/shap_global_importance.csv": "2026-12-09T10:23:48"
+  }
+}

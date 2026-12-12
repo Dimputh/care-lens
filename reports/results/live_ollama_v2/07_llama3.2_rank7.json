@@ -1,0 +1,133 @@
+{
+  "rank": 7,
+  "model": "llama3.2",
+  "seconds": 16.9,
+  "model_calls": 1,
+  "attempts": [
+    {
+      "parts": {
+        "scores": "The patient is in the priority group High need + gap risk and is flagged for review: the needs-care model estimates a 90% chance of using care next year, and the care-gap model estimates a 89% chance of a care gap next year.",
+        "care_gap_reasons": "The care-gap score is raised by Delayed medical care because of cost in year 1, Could not afford needed prescription medicines in year 1, Delayed getting prescription medicines because of cost in year 1, 16 emergency room visits in year 1 and Delayed dental care because of cost in year 1.",
+        "needs_care_reasons": "The needs-care score is raised by 16 emergency room visits in year 1 and 4 distinct prescription drugs in year 1."
+      },
+      "issues": []
+    }
+  ],
+  "facts_given_to_ai": "Priority group: High need + gap risk\nNeeds-care model: 90% estimated chance of using care next year (likely needs care)\nCare-gap model: 89% estimated chance of a care gap next year (flagged for review)\n\nFacts that RAISE the care-gap score:\n- Delayed medical care because of cost in year 1\n- Could not afford needed prescription medicines in year 1\n- Delayed getting prescription medicines because of cost in year 1\n- 16 emergency room visits in year 1\n- Delayed dental care because of cost in year 1\nFacts that RAISE the needs-care score:\n- 16 emergency room visits in year 1\n- 4 distinct prescription drugs in year 1",
+  "note": {
+    "DUPERSID": "2465165101",
+    "risk": 0.8895,
+    "risk_percentile": 100.0,
+    "generated_by": "ollama-v2:llama3.2",
+    "priority_group": "High need + gap risk",
+    "needs_care_prob": 0.9,
+    "needs_care": 1,
+    "needs_care_call": "likely needs care",
+    "need_threshold": 0.791,
+    "care_gap_risk": 0.8895,
+    "care_gap_flag": true,
+    "gap_threshold": 0.113,
+    "summary": "The patient is in the priority group High need + gap risk and is flagged for review: the needs-care model estimates a 90% chance of using care next year, and the care-gap model estimates a 89% chance of a care gap next year. The care-gap score is raised by Delayed medical care because of cost in year 1, Could not afford needed prescription medicines in year 1, Delayed getting prescription medicines because of cost in year 1, 16 emergency room visits in year 1 and Delayed dental care because of cost in year 1. The needs-care score is raised by 16 emergency room visits in year 1 and 4 distinct prescription drugs in year 1.",
+    "drivers": [
+      {
+        "feature": "DLAYCA2",
+        "label": "Delayed getting medical care, year 1",
+        "value_text": "Delayed medical care because of cost in year 1",
+        "direction": "raises risk"
+      },
+      {
+        "feature": "AFRDPM2",
+        "label": "Could not afford prescription medicines, year 1",
+        "value_text": "Could not afford needed prescription medicines in year 1",
+        "direction": "raises risk"
+      },
+      {
+        "feature": "DLAYPM2",
+        "label": "Delayed getting prescription medicines, year 1",
+        "value_text": "Delayed getting prescription medicines because of cost in year 1",
+        "direction": "raises risk"
+      },
+      {
+        "feature": "ERTOTY1",
+        "label": "Emergency room visits, year 1",
+        "value_text": "16 emergency room visits in year 1",
+        "direction": "raises risk"
+      },
+      {
+        "feature": "DLAYDN2",
+        "label": "Delayed dental care, year 1",
+        "value_text": "Delayed dental care because of cost in year 1",
+        "direction": "raises risk"
+      }
+    ],
+    "need_drivers": [
+      {
+        "feature": "ERTOTY1",
+        "label": "Emergency room visits, year 1",
+        "value_text": "16 emergency room visits in year 1",
+        "direction": "raises need"
+      },
+      {
+        "feature": "IPDISY1",
+        "label": "Inpatient discharges, year 1",
+        "value_text": "3 hospital stays in year 1",
+        "direction": "lowers need"
+      },
+      {
+        "feature": "OBTOTVY1",
+        "label": "Office-based visits, year 1",
+        "value_text": "1 office visit in year 1",
+        "direction": "lowers need"
+      },
+      {
+        "feature": "INSCOVY1",
+        "label": "Insurance (1 any private, 2 public only, 3 uninsured)",
+        "value_text": "Uninsured",
+        "direction": "lowers need"
+      },
+      {
+        "feature": "RX_DRUGS_Y1",
+        "label": "Distinct drugs filled, year 1",
+        "value_text": "4 distinct prescription drugs in year 1",
+        "direction": "raises need"
+      }
+    ],
+    "actions": [
+      {
+        "action_id": "PRE_VISIT_COST_OUTREACH",
+        "action": "Before the expected visit, reach out about cost and access (confirm coverage, give an out-of-pocket estimate, offer financial-counseling and scheduling help)",
+        "rationale": "The needs-care model expects this patient to use care next year and the care-gap model flags a risk of delaying or being unable to afford it; the time before the expected visit is the window to remove cost and access barriers.",
+        "driver": ""
+      },
+      {
+        "action_id": "FIN_COUNSEL",
+        "action": "Refer to financial counseling (sliding-scale fees, charity care, payment plans)",
+        "rationale": "The patient reported being unable to afford needed care, or lives in a low-income household; financial counseling can reduce cost barriers before they cause missed care.",
+        "driver": "DLAYCA2"
+      },
+      {
+        "action_id": "RX_AFFORD",
+        "action": "Review medication affordability (generic substitution, 90-day/mail-order supply, manufacturer or pharmacy patient-assistance programs)",
+        "rationale": "The patient reported delaying or being unable to afford prescription medicines; cost-related non-adherence is often addressable by lowering out-of-pocket drug cost.",
+        "driver": "AFRDPM2"
+      },
+      {
+        "action_id": "ER_FOLLOWUP",
+        "action": "Care-coordination follow-up after emergency or inpatient use (reach out, reconcile plan, schedule primary-care visit)",
+        "rationale": "The patient used the emergency room or had a hospital stay in year 1; acute-care use signals care that may not be well coordinated.",
+        "driver": "ERTOTY1"
+      }
+    ],
+    "urgency": "high",
+    "caveats": [
+      "Decision support only: a clinician must review this note before any action is taken.",
+      "Based on self-reported year-1 survey answers, not clinical records; drivers explain the models' scores, not the patient's causes."
+    ],
+    "generated_at": "2026-12-02T22:23:57+00:00",
+    "verification": {
+      "passed": true,
+      "score": 1.0,
+      "issues": []
+    }
+  }
+}

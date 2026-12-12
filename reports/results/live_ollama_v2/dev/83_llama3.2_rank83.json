@@ -1,0 +1,161 @@
+{
+  "rank": 83,
+  "model": "llama3.2",
+  "seconds": 62.9,
+  "model_calls": 3,
+  "attempts": [
+    {
+      "parts": {
+        "scores": "The patient is in the priority group High need + gap risk and is flagged for review: the needs-care model estimates a 91% chance of using care next year, and the care-gap model estimates a 77% chance of a care gap next year.",
+        "care_gap_reasons": "The care-gap score is raised by Delayed medical care because of cost in year 1, Could not afford needed prescription medicines in year 1, Delayed getting prescription medicines because of cost in year 1, Uninsured, and Could not afford needed medical care in year 1.",
+        "needs_care_reasons": "The needs-care score is raised by Psychological distress (K6) score 18 of 24 and Depression screen (PHQ-2) score 4 of 6."
+      },
+      "issues": [
+        "CRITICAL v2_reasons: needs_care_reasons must copy at least 2 raising fact(s) word for word",
+        "CRITICAL v2_extra_words: needs_care_reasons has words that are not in the listed facts: psychological distress k6 18 of 24 depression screen phq 2 4 of. Copy the facts exactly and add nothing else"
+      ]
+    },
+    {
+      "parts": {
+        "scores": "The patient is in the priority group High need + gap risk and is flagged for review: the needs-care model estimates a 91% chance of using care next year, and the care-gap model estimates a 77% chance of a care gap next year.",
+        "care_gap_reasons": "The care-gap score is raised by Delayed medical care because of cost in year 1, Could not afford needed prescription medicines in year 1, Delayed getting prescription medicines because of cost in year 1, Uninsured, and Could not afford needed medical care in year 1.",
+        "needs_care_reasons": "The needs-care score is raised by Depression screen (PHQ-2) score 4 of 6."
+      },
+      "issues": [
+        "CRITICAL v2_reasons: needs_care_reasons must copy at least 2 raising fact(s) word for word",
+        "CRITICAL v2_extra_words: needs_care_reasons has words that are not in the listed facts: depression screen phq 2 4 of 6. Copy the facts exactly and add nothing else"
+      ]
+    },
+    {
+      "parts": {
+        "scores": "The patient is in the priority group High need + gap risk and is flagged for review: the needs-care model estimates a 91% chance of using care next year, and the care-gap model estimates a 77% chance of a care gap next year.",
+        "care_gap_reasons": "The care-gap score is raised by Delayed medical care because of cost in year 1, Could not afford needed prescription medicines in year 1, Delayed getting prescription medicines because of cost in year 1, Uninsured, and Could not afford needed medical care in year 1.",
+        "needs_care_reasons": "The needs-care score is raised by Depression screen (PHQ-2) score 4 of 6."
+      },
+      "issues": [
+        "CRITICAL v2_reasons: needs_care_reasons must copy at least 2 raising fact(s) word for word",
+        "CRITICAL v2_extra_words: needs_care_reasons has words that are not in the listed facts: depression screen phq 2 4 of 6. Copy the facts exactly and add nothing else"
+      ]
+    }
+  ],
+  "facts_given_to_ai": "Priority group: High need + gap risk\nNeeds-care model: 91% estimated chance of using care next year (likely needs care)\nCare-gap model: 77% estimated chance of a care gap next year (flagged for review)\n\nFacts that RAISE the care-gap score:\n- Delayed medical care because of cost in year 1\n- Could not afford needed prescription medicines in year 1\n- Delayed getting prescription medicines because of cost in year 1\n- Uninsured\n- Could not afford needed medical care in year 1\nFacts that RAISE the needs-care score:\n- Psychological distress (K6) score 18 of 24 (serious distress)\n- Depression screen (PHQ-2) score 4 of 6 (positive screen)",
+  "note": {
+    "DUPERSID": "2464218102",
+    "risk": 0.7695,
+    "risk_percentile": 99.4,
+    "generated_by": "ollama-v2:llama3.2",
+    "priority_group": "High need + gap risk",
+    "needs_care_prob": 0.9057,
+    "needs_care": 1,
+    "needs_care_call": "likely needs care",
+    "need_threshold": 0.791,
+    "care_gap_risk": 0.7695,
+    "care_gap_flag": true,
+    "gap_threshold": 0.113,
+    "summary": "The patient is in the priority group High need + gap risk and is flagged for review: the needs-care model estimates a 91% chance of using care next year, and the care-gap model estimates a 77% chance of a care gap next year. The care-gap score is raised by Delayed medical care because of cost in year 1, Could not afford needed prescription medicines in year 1, Delayed getting prescription medicines because of cost in year 1, Uninsured, and Could not afford needed medical care in year 1. The needs-care score is raised by Depression screen (PHQ-2) score 4 of 6.",
+    "drivers": [
+      {
+        "feature": "DLAYCA2",
+        "label": "Delayed getting medical care, year 1",
+        "value_text": "Delayed medical care because of cost in year 1",
+        "direction": "raises risk"
+      },
+      {
+        "feature": "AFRDPM2",
+        "label": "Could not afford prescription medicines, year 1",
+        "value_text": "Could not afford needed prescription medicines in year 1",
+        "direction": "raises risk"
+      },
+      {
+        "feature": "DLAYPM2",
+        "label": "Delayed getting prescription medicines, year 1",
+        "value_text": "Delayed getting prescription medicines because of cost in year 1",
+        "direction": "raises risk"
+      },
+      {
+        "feature": "INSCOVY1",
+        "label": "Insurance (1 any private, 2 public only, 3 uninsured)",
+        "value_text": "Uninsured",
+        "direction": "raises risk"
+      },
+      {
+        "feature": "AFRDCA2",
+        "label": "Could not afford medical care, year 1",
+        "value_text": "Could not afford needed medical care in year 1",
+        "direction": "raises risk"
+      }
+    ],
+    "need_drivers": [
+      {
+        "feature": "RXTOTY1",
+        "label": "Number of prescription fills incl. refills, year 1",
+        "value_text": "No prescription fills in year 1",
+        "direction": "lowers need"
+      },
+      {
+        "feature": "K6SUM2",
+        "label": "Kessler-6 psychological distress score (0-24), adults",
+        "value_text": "Psychological distress (K6) score 18 of 24 (serious distress)",
+        "direction": "raises need"
+      },
+      {
+        "feature": "RX_DRUGS_Y1",
+        "label": "Distinct drugs filled, year 1",
+        "value_text": "No prescription drugs in year 1",
+        "direction": "lowers need"
+      },
+      {
+        "feature": "INSCOVY1",
+        "label": "Insurance (1 any private, 2 public only, 3 uninsured)",
+        "value_text": "Uninsured",
+        "direction": "lowers need"
+      },
+      {
+        "feature": "PHQ22",
+        "label": "PHQ-2 depression screen score (0-6), adults",
+        "value_text": "Depression screen (PHQ-2) score 4 of 6 (positive screen)",
+        "direction": "raises need"
+      }
+    ],
+    "actions": [
+      {
+        "action_id": "PRE_VISIT_COST_OUTREACH",
+        "action": "Before the expected visit, reach out about cost and access (confirm coverage, give an out-of-pocket estimate, offer financial-counseling and scheduling help)",
+        "rationale": "The needs-care model expects this patient to use care next year and the care-gap model flags a risk of delaying or being unable to afford it; the time before the expected visit is the window to remove cost and access barriers.",
+        "driver": ""
+      },
+      {
+        "action_id": "FIN_COUNSEL",
+        "action": "Refer to financial counseling (sliding-scale fees, charity care, payment plans)",
+        "rationale": "The patient reported being unable to afford needed care, or lives in a low-income household; financial counseling can reduce cost barriers before they cause missed care.",
+        "driver": "DLAYCA2"
+      },
+      {
+        "action_id": "RX_AFFORD",
+        "action": "Review medication affordability (generic substitution, 90-day/mail-order supply, manufacturer or pharmacy patient-assistance programs)",
+        "rationale": "The patient reported delaying or being unable to afford prescription medicines; cost-related non-adherence is often addressable by lowering out-of-pocket drug cost.",
+        "driver": "AFRDPM2"
+      },
+      {
+        "action_id": "INS_NAV",
+        "action": "Connect to insurance enrollment navigation (Medicaid or Marketplace eligibility check)",
+        "rationale": "The patient was uninsured in year 1; coverage navigation is the most direct way to remove the cost barrier to future care.",
+        "driver": "INSCOVY1"
+      }
+    ],
+    "urgency": "high",
+    "caveats": [
+      "Decision support only: a clinician must review this note before any action is taken.",
+      "Based on self-reported year-1 survey answers, not clinical records; drivers explain the models' scores, not the patient's causes."
+    ],
+    "generated_at": "2026-12-02T22:19:10+00:00",
+    "verification": {
+      "passed": false,
+      "score": 0.5,
+      "issues": [
+        "CRITICAL v2_reasons: needs_care_reasons must copy at least 2 raising fact(s) word for word",
+        "CRITICAL v2_extra_words: needs_care_reasons has words that are not in the listed facts: depression screen phq 2 4 of 6. Copy the facts exactly and add nothing else"
+      ]
+    }
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "version": "1.1",
+  "purpose": "Maps CARE-Lens risk-driver patterns to provider next actions. Decision support only: every action is a suggestion for a human care team to review, never an order.",
+  "trigger_semantics": "An action fires for a patient when (a) one of its trigger features is among that patient's risk drivers with direction 'raises risk', and (b) the trigger condition holds on that driver's raw year-1 value. A trigger with feature '*' matches any 'raises risk' driver and is used only when no other action fires. Demographic context (age, sex, race/ethnicity, region, marital status, education) never triggers a specific action; GENERAL_REVIEW may be anchored on a non-protected background driver, never on race/ethnicity or sex. Engineered age flags (config.DERIVED, e.g. AGE_CHILD, AGE_65PLUS) and any feature in context_only_features are context only: they add a context caveat and never anchor any action, including GENERAL_REVIEW.",
+  "actions": [
+    {
+      "id": "RX_AFFORD",
+      "title": "Review medication affordability (generic substitution, 90-day/mail-order supply, manufacturer or pharmacy patient-assistance programs)",
+      "rationale": "The patient reported delaying or being unable to afford prescription medicines; cost-related non-adherence is often addressable by lowering out-of-pocket drug cost.",
+      "evidence": "Cost-related medication non-adherence is a recognised, modifiable barrier; pharmacist-led cost review and assistance programs are standard mitigations.",
+      "triggers": [
+        {
+          "feature": "AFRDPM2",
+          "op": "==",
+          "value": 1
+        },
+        {
+          "feature": "DLAYPM2",
+          "op": "==",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "FIN_COUNSEL",
+      "title": "Refer to financial counseling (sliding-scale fees, charity care, payment plans)",
+      "rationale": "The patient reported being unable to afford needed care, or lives in a low-income household; financial counseling can reduce cost barriers before they cause missed care.",
+      "evidence": "Cost is the most common self-reported reason for delayed or forgone care in MEPS access questions.",
+      "triggers": [
+        {
+          "feature": "DLAYCA2",
+          "op": "==",
+          "value": 1
+        },
+        {
+          "feature": "AFRDCA2",
+          "op": "==",
+          "value": 1
+        },
+        {
+          "feature": "AFRDDN2",
+          "op": "==",
+          "value": 1
+        },
+        {
+          "feature": "POVCATY1",
+          "op": "<=",
+          "value": 2
+        },
+        {
+          "feature": "TTLPY1X",
+          "op": "<=",
+          "value": 15000
+        }
+      ]
+    },
+    {
+      "id": "INS_NAV",
+      "title": "Connect to insurance enrollment navigation (Medicaid or Marketplace eligibility check)",
+      "rationale": "The patient was uninsured in year 1; coverage navigation is the most direct way to remove the cost barrier to future care.",
+      "evidence": "Lack of insurance is strongly associated with unmet medical need; navigator programs help eligible people enroll.",
+      "triggers": [
+        {
+          "feature": "INSCOVY1",
+          "op": "==",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "COVERAGE_CHECK",
+      "title": "Check public-coverage continuity and cost-sharing help (Medicaid renewal, Medicare Savings Programs, Part D Extra Help)",
+      "rationale": "The patient had public coverage only; lapses at renewal and remaining cost-sharing can still produce care gaps.",
+      "evidence": "Coverage churn at redetermination and residual cost-sharing are known drivers of interrupted care among publicly insured patients.",
+      "triggers": [
+        {
+          "feature": "INSCOVY1",
+          "op": "==",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "PCP_LINK",
+      "title": "Link to a usual source of primary care (assign or confirm a primary-care clinician)",
+      "rationale": "The patient reported no usual source of care; a consistent primary-care home supports timely access and follow-up.",
+      "evidence": "Having a usual source of care is consistently associated with fewer unmet needs and better preventive-care use.",
+      "triggers": [
+        {
+          "feature": "HAVEUS2",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ER_FOLLOWUP",
+      "title": "Care-coordination follow-up after emergency or inpatient use (reach out, reconcile plan, schedule primary-care visit)",
+      "rationale": "The patient used the emergency room or had a hospital stay in year 1; acute-care use signals care that may not be well coordinated.",
+      "evidence": "Post-ED and post-discharge follow-up calls and timely primary-care visits are standard care-transition practices.",
+      "triggers": [
+        {
+          "feature": "ERTOTY1",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "feature": "IPDISY1",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "BH_SCREEN",
+      "title": "Offer behavioral-health screening and referral (e.g., full PHQ-9 / distress follow-up)",
+      "rationale": "The patient's year-1 survey answers indicate psychological distress, a positive depression pre-screen, or fair/poor mental health; these can make it harder to obtain care.",
+      "evidence": "PHQ-2 score of 3 or more is the usual positive-screen cut-off warranting a full PHQ-9; Kessler-6 scores of 5 or more indicate at least moderate distress.",
+      "triggers": [
+        {
+          "feature": "PHQ22",
+          "op": ">=",
+          "value": 3
+        },
+        {
+          "feature": "K6SUM2",
+          "op": ">=",
+          "value": 5
+        },
+        {
+          "feature": "MNHLTH2",
+          "op": ">=",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "HEALTH_OUTREACH",
+      "title": "Proactive outreach for poor self-rated health (check-in call, confirm upcoming visits)",
+      "rationale": "The patient rated their health as fair or poor; self-rated health is a strong signal of upcoming care needs.",
+      "evidence": "Self-rated health predicts future utilisation and outcomes across survey populations.",
+      "triggers": [
+        {
+          "feature": "RTHLTH2",
+          "op": ">=",
+          "value": 4
+        },
+        {
+          "feature": "ADGENH2",
+          "op": ">=",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "MED_REVIEW",
+      "title": "Medication review (reconciliation, refill synchronisation, adherence check)",
+      "rationale": "The patient fills many prescriptions or has low days-supply coverage; complex regimens raise the chance of gaps in getting medicines.",
+      "evidence": "Medication reconciliation and refill synchronisation are standard approaches for complex regimens.",
+      "triggers": [
+        {
+          "feature": "RX_DRUGS_Y1",
+          "op": ">=",
+          "value": 5
+        },
+        {
+          "feature": "RXTOTY1",
+          "op": ">=",
+          "value": 20
+        },
+        {
+          "feature": "RX_COVER_Y1",
+          "op": "<",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "DENTAL_REFER",
+      "title": "Refer to low-cost dental resources (community health center or dental school clinic)",
+      "rationale": "The patient reported delaying or being unable to afford dental care.",
+      "evidence": "Dental care has the highest cost-related unmet need of any service type in national surveys.",
+      "triggers": [
+        {
+          "feature": "AFRDDN2",
+          "op": "==",
+          "value": 1
+        },
+        {
+          "feature": "DLAYDN2",
+          "op": "==",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "GENERAL_REVIEW",
+      "title": "Review care plan and ask about barriers to care at the next contact",
+      "rationale": "The model ranks this patient as higher risk but no specific playbook pattern applies; a brief barriers conversation is the default next step.",
+      "evidence": "Default action; no specific evidence pattern.",
+      "triggers": [
+        {
+          "feature": "*"
+        }
+      ]
+    }
+  ],
+  "protected_features": [
+    "RACETHX",
+    "SEX"
+  ],
+  "non_actionable_features": [
+    "AGEY1X",
+    "AGE_65PLUS",
+    "AGE_CHILD",
+    "EDUCYR",
+    "HIBPDXY1",
+    "MARRYY1X",
+    "RACETHX",
+    "REGIONY1",
+    "SEX"
+  ],
+  "context_only_features": [
+    "AGE_CHILD",
+    "AGE_65PLUS"
+  ],
+  "context_notes": {
+    "AGE_CHILD": "Pediatric context: the patient is a child, so outreach and consent go through a parent or guardian, and Medicaid/CHIP rules apply to any coverage check.",
+    "AGE_65PLUS": "Medicare-age context: coverage checks should consider Medicare, Medicare Savings Programs and Part D Extra Help."
+  },
+  "changelog": [
+    "2026-10-09: removed ACCESS_CHECK ('non-cost access barriers') - its triggers DLAYCA2/DLAYDN2 are cost-related delays per the MEPS codebook (DELAY MED CARE FOR COST / DELAY GETTING DENTAL FOR COST); DLAYCA2 now triggers FIN_COUNSEL, DLAYDN2 stays with DENTAL_REFER.",
+    "2026-10-21: added priority_actions (one per priority group) so suggested actions differ by needs-care x care-gap group; driver actions now only for care-gap-flagged patients."
+  ],
+  "priority_actions": [
+    {
+      "id": "PRE_VISIT_COST_OUTREACH",
+      "group": "High need + gap risk",
+      "title": "Before the expected visit, reach out about cost and access (confirm coverage, give an out-of-pocket estimate, offer financial-counseling and scheduling help)",
+      "rationale": "The needs-care model expects this patient to use care next year and the care-gap model flags a risk of delaying or being unable to afford it; the time before the expected visit is the window to remove cost and access barriers."
+    },
+    {
+      "id": "ACCESS_CHECKIN",
+      "group": "Gap risk only",
+      "title": "Light-touch access check-in (confirm coverage and a usual source of care; note any cost barrier for follow-up)",
+      "rationale": "The care-gap model flags a risk of delayed or unaffordable care, but the needs-care model does not expect care use above its cut-off; a short check-in keeps the patient connected without scheduling a visit."
+    },
+    {
+      "id": "VISIT_READINESS",
+      "group": "Needs care, low gap risk",
+      "title": "Routine visit readiness (confirm the expected visit is scheduled; no cost or access outreach indicated)",
+      "rationale": "The needs-care model expects care use next year and the care-gap model does not flag a cost or access gap; standard scheduling and visit preparation are enough."
+    },
+    {
+      "id": "STANDARD_CARE",
+      "group": "Low priority",
+      "title": "No proactive outreach; continue standard care and re-score when new survey data arrive",
+      "rationale": "Neither model flags this patient: care use next year is not expected above the needs-care cut-off and the care-gap model does not flag a gap."
+    }
+  ],
+  "priority_semantics": "Every note starts with exactly one priority action chosen by the patient's priority group (needs-care call x care-gap flag, same rule as the dashboard). It has driver '' because it is anchored on the group, not on a single driver. Driver-triggered actions from 'actions' are added only when the care-gap model flags the patient."
+}

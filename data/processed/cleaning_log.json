@@ -1,0 +1,53 @@
+{
+  "log": [
+    {
+      "panel": 24,
+      "step": "1. raw longitudinal file",
+      "persons": 9797
+    },
+    {
+      "panel": 24,
+      "step": "2. in scope both years (YEARIND=1)",
+      "persons": 9569
+    },
+    {
+      "panel": 24,
+      "step": "3. valid year-2 outcome",
+      "persons": 9483
+    },
+    {
+      "panel": 24,
+      "step": "4. after merging year-1 Rx fills",
+      "persons": 9483
+    },
+    {
+      "panel": 25,
+      "step": "1. raw longitudinal file",
+      "persons": 6078
+    },
+    {
+      "panel": 25,
+      "step": "2. in scope both years (YEARIND=1)",
+      "persons": 5942
+    },
+    {
+      "panel": 25,
+      "step": "3. valid year-2 outcome",
+      "persons": 5899
+    },
+    {
+      "panel": 25,
+      "step": "4. after merging year-1 Rx fills",
+      "persons": 5899
+    }
+  ],
+  "final_persons": 15382,
+  "households": 7358,
+  "positives": 1338,
+  "prevalence": 0.087,
+  "weighted_prevalence": 0.0768,
+  "uses_care_y2": 12377,
+  "uses_care_rate": 0.8046,
+  "uses_care_weighted_rate": 0.8123,
+  "n_features": 37
+}

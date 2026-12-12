@@ -1,0 +1,8 @@
+# Dashboard-only dependencies (Streamlit Community Cloud reads this file next to the entrypoint).
+# The full pipeline needs the root requirements.txt.
+streamlit==1.65.0
+pandas==3.0.3
+numpy==2.4.6
+plotly==7.1.0
+pyarrow==25.0.1
+scikit-learn==1.9.0

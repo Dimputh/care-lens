@@ -1,0 +1,15 @@
+{"rank": 70, "patient_id": "2468145101", "model": "llama3.2", "seconds": 25.7, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 71, "patient_id": "2468877101", "model": "llama3.2", "seconds": 17.7, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 72, "patient_id": "2464253101", "model": "llama3.2", "seconds": 21.2, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 73, "patient_id": "2571774101", "model": "llama3.2", "seconds": 22.5, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 74, "patient_id": "2469554103", "model": "llama3.2", "seconds": 65.6, "attempts": 3, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 75, "patient_id": "2460442101", "model": "llama3.2", "seconds": 25.0, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 76, "patient_id": "2462561101", "model": "llama3.2", "seconds": 26.0, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 77, "patient_id": "2465282102", "model": "llama3.2", "seconds": 22.6, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 78, "patient_id": "2465289101", "model": "llama3.2", "seconds": 18.9, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 79, "patient_id": "2468876101", "model": "llama3.2", "seconds": 19.5, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 80, "patient_id": "2579125102", "model": "llama3.2", "seconds": 19.2, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 81, "patient_id": "2465668101", "model": "llama3.2", "seconds": 21.2, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 82, "patient_id": "2464057101", "model": "llama3.2", "seconds": 23.1, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
+{"rank": 83, "patient_id": "2464218102", "model": "llama3.2", "seconds": 62.9, "attempts": 3, "generated_by": "ollama-v2:llama3.2", "verifier_passed": false, "issues": ["CRITICAL v2_reasons: needs_care_reasons must copy at least 2 raising fact(s) word for word", "CRITICAL v2_extra_words: needs_care_reasons has words that are not in the listed facts: depression screen phq 2 4 of 6. Copy the facts exactly and add nothing else"]}
+{"rank": 84, "patient_id": "2463545101", "model": "llama3.2", "seconds": 21.1, "attempts": 1, "generated_by": "ollama-v2:llama3.2", "verifier_passed": true, "issues": []}
