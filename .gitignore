@@ -11,7 +11,8 @@ venv/
 .streamlit/secrets.toml
 
 # Raw MEPS downloads (~900 MB; re-download from AHRQ, see datasets/DATASETS.md)
-datasets/
+datasets/*
+!datasets/DATASETS.md
 useless dataset/
 # Intermediate parquet conversions of the MEPS files (~66 MB). Rebuildable from datasets/;
 # keep a copy locally because src/build_dataset.py reads them.
@@ -41,4 +42,4 @@ reports/lazy_sweep_v0_prelim/
 *.docx
 
 # Final report and slides are published
-!final_end project/*.pdf
+!final_submission/*.pdf

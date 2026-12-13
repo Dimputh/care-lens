@@ -1,214 +1,236 @@
 # CARE-Lens
 
-**Predicting next-year gaps in care from year-1 survey signals, for proactive clinical review.**
-UMBC capstone project.
+**Predicting who will need care next year, and who may miss it because of cost, so a care team can reach out first.**
 
-CARE-Lens gives two outputs per person, predicted from year-1 information only (medication fills and
-coverage, appointment use, patient-reported health and access problems, and background context):
+UMBC M.S. Data Science capstone · Dimputh Raj Pabbathi, Preethika Kuppuri, Rishika Reddy Pallerla
 
-1. **Primary - needs care in year 2** (`src/train_need.py`): will the person use any care next year
-   (office/outpatient visit, ER visit, hospital stay or prescription fill)?
-2. **Secondary - care-gap risk** (`src/train_final.py`): will they report a **gap in care** next year
-   (delayed medical care or prescriptions, or unable to afford them)? Ranked so a care team can review
-   the highest-risk group (top 15%) first.
+[Final report (PDF)](final_submission/CARE-Lens_Final_Report.pdf) ·
+[Final slides (PDF)](final_submission/CARE-Lens_Final_Presentation.pdf) ·
+[Run it](#quick-start-run-the-dashboard) ·
+[Results](#results) ·
+[Technical reference](docs/REFERENCE.md)
 
-Each person gets top SHAP drivers for both models and, if flagged, an AI-drafted review note that is
-automatically checked against the data and must be reviewed by a clinician. Final headline numbers
-(with their source file and key) are in `reports/results/final_results.md`.
+![CARE-Lens dashboard overview](docs/screenshots/overview.png)
 
-> Decision support only. CARE-Lens does not diagnose, and every suggested action requires clinician review.
+> **Decision support only.** CARE-Lens does not diagnose, and every suggested action requires clinician review.
+> The "patients" are de-identified survey respondents, used to show how the tool would work.
 
-## Data
+## What it does
 
-- **Source:** AHRQ Medical Expenditure Panel Survey (MEPS) public-use files. Longitudinal Panel 24
-  (HC-225, 2019→2020) and Panel 25 (HC-234, 2020→2021), plus the year-1 Prescribed Medicines files
-  (HC-213A, HC-220A). Free download, no DUA.
-- **No PII.** MEPS public-use files are de-identified by AHRQ. `DUPERSID` / `DUID` are survey-assigned
-  person and household IDs, not patient identifiers. The "patients" in the dashboard are survey
-  respondents, used to show how the tool would work.
-- **Analytic dataset:** 15,382 persons in 7,358 households; 1,338 (8.7%) report a gap in year 2.
-  The full cleaning funnel is in `data/processed/cleaning_log.json` and on the dashboard's *Data* page.
-- **Validation:** `StratifiedGroupKFold(5)` grouped on household (`DUID`), seed 42, so family members
-  never sit on both sides of a split. All dashboard risk scores are **out-of-fold** predictions.
+Some patients delay or skip care because of cost, and the care team often finds out too late. CARE-Lens uses one
+year of survey data to make two predictions about the next year for each person:
 
-## Setup
-
-```bash
-python -m pip install -r requirements.txt     # Python 3.13; versions pinned to the tested set
-```
-
-Raw MEPS downloads go in `datasets/meps/` (see `datasets/DATASETS.md`); unzip the `.xlsx` files into
-`datasets/meps/extracted/`. The first pipeline step (`src/convert_meps.py`) converts them to parquet in
-`data/interim/` (skipped for files already converted), which `src/build_dataset.py` reads.
-
-### Live LLM agent (optional)
-
-The `agent` step (`src/run_agent.py`) drafts review notes. To use Claude, set an API key before running it:
-
-```bash
-export ANTHROPIC_API_KEY=sk-ant-...          # bash / Git Bash
-$env:ANTHROPIC_API_KEY = "sk-ant-..."        # PowerShell
-python run_all.py --only agent
-```
-
-Without the key (or with `CARELENS_OFFLINE=1`) the agent uses its offline fallback; the dashboard shows
-which generator wrote each note (`generated_by`). Never commit the key.
-
-### Live notes with a free local model (Ollama, experimental)
-
-```
-python src/live_agent_demo.py --rank 1 --model llama3.2
-```
-
-Version 1 result (Dec 2, 2026; 6 notes, 5 top-risk patients): llama3.2 wrote 5 of 5 notes, 1 passed the automatic
-checker and 0 passed an independent AI-agent audit; granite3.3:8b fell back to the rule writer. Not reliable enough to
-use. Details: `reports/results/live_ollama/live_results.md`. The 200 delivered notes come from the offline rule writer.
-
-**Version 2 (Dec 2-4, 2026).** The local model writes only the three summary sentences from listed facts; code fills the
-scores, reasons, actions, urgency and caveats, and strict checks reject anything else.
-
-```
-python src/live_agent_v2.py --ranks 11 --dev     # one live note, saved in reports/results/live_ollama_v2/dev/
-python src/live_agent_v2_all.py                  # resumable run over everyone (create .../live_ollama_v2_all/STOP to stop)
-```
-
-- Test, 10 top-risk patients, one run: 9 of 10 passed the checker and two independent AI audits
-  (`reports/results/live_ollama_v2/`).
-- Review list (2,243 flagged adults): 93.4% got a live AI note that passed the checker; the rest got a labelled
-  rule-based note. An audit of 40 random AI notes found no factual errors; summaries are one-sided (only raising facts).
-  See `reports/results/live_ollama_v2_all/AUDIT_RESULT.md`.
-- Final report, final slides, code notebook and all-in-one .py: `final_end project/`.
-- The dashboard's Patient detail page shows these notes in the **Live AI note** tab (read from the saved files; Ollama
-  does not need to run). The AI auditors are not clinicians.
-
-## Run
-
-One command, raw MEPS files to dashboard inputs (about 10 minutes on a laptop; standard steps):
-
-```bash
-python run_all.py                    # every standard step in order, then prints the dashboard command
-streamlit run app/streamlit_app.py   # dashboard at http://localhost:8501
-python -m pytest tests -q            # tests
-```
-
-Other options:
-
-```bash
-python run_all.py --list             # steps and whether each script exists
-python run_all.py --to freeze        # everything except the LLM agent step
-python run_all.py --from train_need  # resume from a step (name or number)
-python run_all.py --only freeze      # one step
-python run_all.py --keep-going       # do not stop at the first failing step
-python run_all.py --full             # also the slow model search (model zoo + nested model selection)
-```
-
-| # | Step | Script | Output |
-|---|---|---|---|
-| 1 | `convert_raw` | `src/convert_meps.py` | `data/interim/*.parquet` from `datasets/meps/extracted/*.xlsx` |
-| 2 | `build_dataset` | `src/build_dataset.py` | `data/processed/care_lens_analytic.parquet`, `cleaning_log.json` |
-| 3 | `eda` | `src/eda.py` | `reports/progress/eda/` figures + `eda_facts.json` |
-| 4 | `train_baseline` | `src/train_baseline.py` | baseline LR |
-| 5-6 | `model_zoo`, `model_selection` | `src/experiments/` | `--full` only: model search, `model_decision.json`, `model_comparison.csv`, `model_cross_panel.csv` |
-| 7 | `train_final` | `src/train_final.py` | care-gap model: `model.joblib`, `model_meta.json`, `oof_predictions.parquet` |
-| 8 | `explain` | `src/explain_model.py` | care-gap SHAP: `patient_drivers.parquet`, `shap_*` |
-| 9 | `train_need` | `src/train_need.py` | needs-care model: `need_model.joblib`, `need_meta.json`, `patient_outputs.parquet` (reads `oof_predictions.parquet`) |
-| 10 | `explain_need` | `src/explain_need.py` | `need_drivers.parquet` |
-| 11 | `ablation` | `src/experiments/ablation.py` | signal ablation + communication sub-model |
-| 12 | `fairness` | `src/experiments/fairness.py` | subgroup audit |
-| 13 | `age_scope` | `src/experiments/age_scope.py` | `age_scope.{md,csv,json}`: all ages vs adults only |
-| 14 | `freeze` | `src/freeze_results.py` | `final_results.{md,json}`: every headline number with its source |
-| 15 | `agent` | `src/run_agent.py` | `review_notes.jsonl` (LLM if `ANTHROPIC_API_KEY` is set) |
-| 16 | `export` | `src/export_predictions_excel.py` | per-person Excel file in `FOR_PROFESSOR/` |
-| 17 | `showcase` | `src/make_showcase.py` | rebuilds the `FOR_PROFESSOR/` folder |
-
-The `--full` model-search outputs (step 5-6) are committed in `reports/results/`; `train_final.py` pins the
-chosen model from `model_decision.json`, so the standard run does not need them.
-
-### All code in one file
-
-| File | Use |
+| Model | Question it answers |
 |---|---|
-| `CARE-Lens_Complete_Code.py` | Project code (39 files) in one commented file, in pipeline order, for reading or submission. Running it only prints how to run the project. |
-| `CARE-Lens_Complete_Code.ipynb` | The same code as a Jupyter notebook that runs the pipeline step by step (Run All; steps 5-6 only with `RUN_SLOW = True`). Opens in VS Code, Jupyter or Google Colab; a Colab setup cell mounts Google Drive, expects the project at `My Drive/Capestone project` and installs `requirements.txt`. |
+| **Needs care** (primary) | Will this person use any care next year (visit, ER, hospital stay or prescription)? |
+| **Care-gap risk** (secondary) | Will they delay medical care or prescriptions, or be unable to afford them? |
 
-Both are generated from the source files; rebuild them after any code change with `python src/build_complete_code.py`.
+It combines both scores into a ranked review list, shows the reasons behind each score, and drafts a short review
+note that is checked against the data.
 
-## Dashboard pages
+## Key features
 
-| Page | Contents |
+- **Two explainable models.** Logistic regression on 32 year-1 features, with each person's top 5 SHAP drivers.
+- **Priority groups.** Both scores place everyone in one of four groups, so the team knows who to call first.
+- **AI review notes with guardrails.** A free local model (llama3.2) writes only a three-sentence summary. Code
+  supplies the scores, reasons and actions, checks every sentence, and uses a labelled rule-based note if the AI fails.
+- **Interactive dashboard.** Six Streamlit pages, from the overview down to a single patient.
+- **Evaluated, not just trained.** Household-grouped cross-validation, testing across survey panels, calibration,
+  signal ablation and a fairness audit by subgroup.
+- **Reproducible.** One command rebuilds everything from the raw files, and
+  [every headline number](reports/results/final_results.md) lists its source file.
+
+## Dashboard
+
+| Review queue: who to call first | Patient detail: scores and reasons |
 |---|---|
-| Overview | KPI tiles (persons, both AUROCs with 95% CI, review-list size, verified AI notes), ROC curves for both models, 2x2 triage matrix (four priority groups), care-gap rate by risk decile, calibration of both models, review-share slider (cases found / hit rate / lift) |
-| Review queue | Filters (panel, insurance, age, priority group, flagged only, has AI note), summary tiles, triage map (needs-care vs care-gap risk per patient), ranked list; pick a row and open it |
-| Patient detail | Priority badges, score cards for both models with the decision cut-off marked, year-1 profile grouped by signal, top-5 SHAP drivers per model (tabs), AI review note with numbered actions and verification badge, in two tabs: live AI note (llama3.2) and rule-based note |
-| Model & evidence | Finalist comparison and all 52 model-search configurations, calibration, signal ablation, AUROC by age group, fairness by subgroup (all with 95% CIs), then every table / note / figure in `reports/results/` |
-| Data | Dataset KPIs, cleaning funnel by panel, pipeline steps, data dictionary, EDA figures |
+| ![Review queue page](docs/screenshots/review_queue.png) | ![Patient detail page](docs/screenshots/patient_detail.png) |
+| **Live AI notes: what the AI wrote and what was rejected** | **Model & evidence: does it hold up?** |
+| ![Live AI notes page](docs/screenshots/live_ai_notes.png) | ![Model and evidence page](docs/screenshots/model_evidence.png) |
 
-Any page whose inputs are missing shows "not generated yet - run X" instead of failing.
+The sixth page, [Data](docs/screenshots/data.png), shows the cleaning steps and the data dictionary.
 
-**Look and feel** lives in `app/ui.py` (colour tokens, CSS, Plotly template, HTML tiles). Colours are fixed by
-meaning: blue = needs-care model, orange = care-gap model, red / blue in driver charts = raises / lowers a score.
+## Quick start: run the dashboard
 
-**Review list = adults only.** The care-gap score is unreliable for children (AUROC 0.62 vs 0.81 for adults,
-`reports/results/age_scope.md`), so children are never gap-flagged; they still get the needs-care score. The rule is
-`GAP_LIST_MIN_AGE = 18` in `src/carelens/config.py` (mirrored in `app/dashboard_data.py`).
+The trained models, predictions and processed data are included, so you **don't need** the raw data, an API key or
+Ollama.
 
-### Sharing the dashboard
+**You need:** [Python 3.13](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads).
 
-| Option | Who can open it | How |
+**1. Get the project**
+
+```bash
+git clone https://github.com/Dimputh/care-lens.git
+cd care-lens
+```
+
+No Git? Click **Code → Download ZIP** on GitHub, unzip it, and open a terminal in that folder.
+
+**2. Create and activate a virtual environment**
+
+Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+macOS / Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+**3. Install the dashboard packages**
+
+```bash
+python -m pip install -r app/requirements.txt
+```
+
+**4. Start the dashboard**
+
+```bash
+python -m streamlit run app/streamlit_app.py
+```
+
+Open **http://localhost:8501** if the browser doesn't open by itself. Press `Ctrl+C` in the terminal to stop.
+
+<details>
+<summary><b>Something not working?</b></summary>
+
+| Problem | Fix |
+|---|---|
+| PowerShell blocks `Activate.ps1` | Run `Set-ExecutionPolicy -Scope Process RemoteSigned`, then activate again |
+| `python` is not found | Reinstall Python with "Add to PATH" ticked, or try `py -3.13` |
+| A package version fails to install | Check `python --version`; the pinned versions were tested on Python 3.13 |
+| Port 8501 is in use | Add `--server.port 8502` to the start command |
+
+</details>
+
+## Reproduce the full pipeline
+
+**1. Install all packages** (modelling, SHAP, tests):
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+**2. Download the raw MEPS files** by following [datasets/DATASETS.md](datasets/DATASETS.md).
+
+**3. Run everything** (about 10-15 minutes on a laptop):
+
+```bash
+python run_all.py
+```
+
+This cleans the data, trains both models, runs the evaluation and writes the review notes. Files in `artifacts/` and
+`reports/results/` are replaced. Steps, options and file formats are in the [technical reference](docs/REFERENCE.md).
+
+**4. Run the tests** (these also work without the raw data):
+
+```bash
+python -m pytest tests -q
+```
+
+### Optional: write AI notes yourself
+
+The dashboard shows saved notes. To generate a new one, install [Ollama](https://ollama.com), then:
+
+```bash
+ollama pull llama3.2
+python src/live_agent_v2.py --ranks 11 --dev
+```
+
+The `agent` pipeline step can use Claude instead if `ANTHROPIC_API_KEY` is set; without a key it uses the rule-based
+writer. Never commit an API key.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["MEPS survey files<br/>Panels 24 and 25"] --> B["Clean and merge<br/>15,382 people"]
+    B --> C["Needs-care model"]
+    B --> D["Care-gap model"]
+    C --> E["Scores, SHAP reasons,<br/>priority group"]
+    D --> E
+    E --> F["AI writes a<br/>short summary"]
+    F --> G{"Passes every<br/>check?"}
+    G -- yes --> H["Dashboard for<br/>clinician review"]
+    G -- "no, after 3 tries" --> I["Labelled<br/>rule-based note"]
+    I --> H
+```
+
+**Data.** AHRQ Medical Expenditure Panel Survey (MEPS) public-use files: Panel 24 (2019-2020) and Panel 25 (2020-2021).
+Year-1 answers are the features and year-2 answers are the outcomes. The final dataset has 15,382 people in 7,358
+households; 80.5% used care in year 2 and 8.7% reported a care gap.
+
+**Validation.** Five-fold cross-validation grouped by household, so family members never appear on both sides of a
+split. All scores in the dashboard are out-of-fold: each person is scored by a model that never saw their household.
+
+## Results
+
+| | Needs care (primary) | Care-gap risk (secondary) |
 |---|---|---|
-| Same Wi-Fi | People on your network, while your laptop runs | `http://<your-LAN-IP>:8501` |
-| Temporary public link | Anyone, while your laptop and the tunnel run (new link each start) | Start the dashboard, then `cloudflared tunnel --url http://localhost:8501` and share the `https://...trycloudflare.com` link |
-| Permanent link | Anyone, laptop off | Streamlit Community Cloud from this GitHub repo: main file `app/streamlit_app.py`; it installs the slim `app/requirements.txt` |
+| **AUROC** (5-fold CV) | **0.876** (95% CI 0.870-0.883) | **0.818** (95% CI 0.801-0.832) |
+| Train on Panel 24, test on Panel 25 | 0.877 | 0.822 |
+| Train on Panel 25, test on Panel 24 | 0.871 | 0.813 |
+| Brier score (lower is better) | 0.107 | 0.065 |
 
-The first two links only work while the dashboard is running. Run it in its own terminal window
-(`streamlit run app/streamlit_app.py`) and keep that window open; if the laptop runs low on memory, close other
-apps first.
+- **Useful for outreach.** Reviewing the 15% with the highest care-gap risk finds 57% of the people who go on to report
+  a gap. About 1 in 3 people reviewed is a true case, 3.8 times better than picking at random.
+- **Simple is enough.** The best alternative, a random forest, improved care-gap AUROC by only 0.003 (95% CI -0.002 to
+  0.008), so we kept logistic regression.
+- **Strongest signals.** Year-1 office visits and prescription fills drive the needs-care score. Having already delayed
+  care is the top care-gap driver, leaving demographics aside.
+- **AI notes.** Of 2,243 review-list notes, 93.4% passed the checker as written by the AI; the rest use the rule-based
+  note. Two separate AI auditors found no factual errors in 40 random notes that had passed
+  ([audit](reports/results/live_ollama_v2_all/AUDIT_RESULT.md)).
+
+![Care-gap AUROC by signal group](reports/results/ablation_auroc.png)
+
+More: [model selection](reports/results/model_selection.md) · [ablation](reports/results/ablation.md) ·
+[fairness](reports/results/fairness.md) · [explainability](reports/results/explain.md) ·
+[all numbers with sources](reports/results/final_results.md)
+
+## Limitations
+
+- **Adults only for the review list.** The care-gap score is unreliable for children (AUROC 0.62, against 0.81 for
+  adults), so they are never flagged for it.
+- **Uneven across groups.** The share of true cases found differs by insurance and income; see the
+  [fairness audit](reports/results/fairness.md).
+- **Survey data, 2019-2021.** Outcomes are self-reported, the period includes COVID-19, and the models haven't been
+  tested on clinical records.
+- **No clinician has reviewed the AI notes.** The auditors were AI agents, and most audited summaries mention only
+  factors that raise a score.
 
 ## Project structure
 
 ```
-app/
-  streamlit_app.py        dashboard (5 pages, cached loaders)
-  ui.py                   design system: tokens, CSS, Plotly template, HTML components
-  dashboard_data.py       loaders + pure helpers (no Streamlit), unit-tested
-  requirements.txt        slim dashboard-only dependencies (for Streamlit Cloud)
-src/
-  carelens/               shared foundation: config, data, pipeline, evaluate, explain, agent/
-  build_dataset.py        MEPS -> data/processed/care_lens_analytic.parquet
-  eda.py                  figures + eda_facts.json (reports/progress/eda/)
-  train_baseline.py       baseline + artifact contract
-  convert_meps.py         raw MEPS .xlsx -> data/interim/*.parquet
-  train_final.py          care-gap model (secondary) -> artifacts/
-  explain_model.py        SHAP global + per-patient drivers (care gap)
-  train_need.py           needs-care model (primary) + patient_outputs.parquet
-  explain_need.py         per-patient drivers (needs care)
-  freeze_results.py       final_results.{md,json}
-  run_agent.py            GenAI review notes + verification
-  build_complete_code.py  CARE-Lens_Complete_Code.{py,ipynb} (all code in one file / notebook)
-  experiments/            model_zoo, model_selection, ablation, fairness, age_scope
-data/processed/           analytic dataset, data dictionary, cleaning log
-artifacts/                model + per-person outputs (contract below)
-reports/results/          evaluation tables (.csv), notes (.md), figures (.png)
-tests/                    test_pipeline.py, test_app.py, test_dashboard_need.py, test_agent.py
-run_all.py                pipeline orchestrator
-CARE-Lens_Complete_Code.py     all code in one commented file (generated, for reading)
-CARE-Lens_Complete_Code.ipynb  all code as a runnable notebook (generated)
+care-lens/
+├── app/                  Streamlit dashboard
+├── src/
+│   ├── carelens/         shared package: config, data, features, evaluation, AI agent
+│   ├── experiments/      model search, ablation, fairness, age-group checks
+│   └── *.py              pipeline steps (dataset, training, SHAP, notes)
+├── data/processed/       cleaned dataset, data dictionary, cleaning log
+├── artifacts/            trained models, predictions, SHAP drivers, review notes
+├── reports/results/      evaluation tables, figures, AI note audits
+├── tests/                automated tests (112)
+├── docs/                 technical reference, screenshots
+├── datasets/             raw data download guide
+├── final_submission/     final report, slides, annotated notebook
+├── run_all.py            runs the whole pipeline
+├── requirements.txt      all packages, pinned versions
+└── CARE-Lens_Complete_Code.py / .ipynb    all code in one file / one runnable notebook
 ```
 
-## Artifact contracts
+## Built with
 
-| File | Producer | Schema |
-|---|---|---|
-| `artifacts/model.joblib` | train_final | fitted sklearn Pipeline (preprocessing + model), all rows |
-| `artifacts/model_meta.json` | train_final | `model, params, features, cv{auroc, auroc_sd, auprc, brier, auroc_weighted, pooled_oof, auroc_95ci_cluster_bootstrap}, threshold, flag_rate, n, positives, cv_scheme, trained_at` |
-| `artifacts/oof_predictions.parquet` | train_final | `DUPERSID, DUID, PANEL, LONGWT, y, risk, fold` (out-of-fold risk) |
-| `artifacts/patient_drivers.parquet` | explain_model | `DUPERSID, rank (1-5), feature, label, signal, value_raw, value_text, shap, direction` |
-| `artifacts/need_model.joblib`, `need_meta.json` | train_need | needs-care Pipeline; meta: `target, model, params, features, cv{...}, cross_panel_auroc, decision_threshold, at_threshold, at_0.5, n, positives` |
-| `artifacts/patient_outputs.parquet` | train_need | `DUPERSID, DUID, PANEL, needs_care_prob, needs_care, needs_care_actual, care_gap_risk, care_gap_actual, care_gap_flag` |
-| `artifacts/need_drivers.parquet` | explain_need | same schema as `patient_drivers.parquet` |
-| `artifacts/review_notes.jsonl` | run_agent | one JSON per line: `DUPERSID, risk, risk_percentile, generated_by, summary, drivers[], actions[{action_id, action, rationale, driver}], urgency, caveats[], verification{passed, score, issues[]}, generated_at` |
-| `reports/results/*` | experiments | `model_comparison.csv, model_thresholds.csv, model_cross_panel.csv, ablation*.csv, communication*.csv, fairness*.csv, shap_global_importance.csv`, `.md` notes, `.png` figures |
+Python 3.13 · pandas · scikit-learn · SHAP · XGBoost, LightGBM and CatBoost (model comparison) · Streamlit · Plotly ·
+Ollama with llama3.2 · pytest
 
-`tests/test_pipeline.py` checks these schemas (skipping any not generated yet), plus: no duplicate
-`DUPERSID`, no year-2 / target columns in any feature list, grouped folds never split a household, and
-preprocessing fits on a small sample.
+## Data source
+
+Agency for Healthcare Research and Quality, Medical Expenditure Panel Survey, public-use files HC-225, HC-234, HC-213A
+and HC-220A. [meps.ahrq.gov](https://meps.ahrq.gov)

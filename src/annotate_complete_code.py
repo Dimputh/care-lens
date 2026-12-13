@@ -2,7 +2,7 @@
 
     python src/annotate_complete_code.py
 
-Reads and rewrites "final_end project/3 - CARE-Lens Complete Code.ipynb" in place:
+Reads and rewrites final_submission/CARE-Lens_Annotated_Code.ipynb in place:
   * every section heading cell gets a "How it works" explanation (input, output, main steps);
   * every function/class divider that had no description gets one comment line under it:
         # What it does: ...
@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NB = ROOT / "final_end project" / "3 - CARE-Lens Complete Code.ipynb"
+NB = ROOT / "final_submission" / "CARE-Lens_Annotated_Code.ipynb"
 TAG = "**How it works:**"
 DIV = re.compile(r"^(\s*)# ---- (Function|Class|Method) ([^:]+?) -+\s*$")
 
