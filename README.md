@@ -4,6 +4,7 @@
 
 UMBC M.S. Data Science capstone · Dimputh Raj Pabbathi, Preethika Kuppuri, Rishika Reddy Pallerla
 
+**[Live dashboard](https://care-lens-g3x4wlmwdhszzacniawp7y.streamlit.app)** ·
 [Final report (PDF)](final_submission/CARE-Lens_Final_Report.pdf) ·
 [Final slides (PDF)](final_submission/CARE-Lens_Final_Presentation.pdf) ·
 [Run it](#quick-start-run-the-dashboard) ·
@@ -51,6 +52,9 @@ note that is checked against the data.
 The sixth page, [Data](docs/screenshots/data.png), shows the cleaning steps and the data dictionary.
 
 ## Quick start: run the dashboard
+
+**Just want to look?** Open the [live dashboard](https://care-lens-g3x4wlmwdhszzacniawp7y.streamlit.app). It
+needs no install or login; it may take a minute to wake up if nobody has opened it for a while. To run it yourself:
 
 The trained models, predictions and processed data are included, so you **don't need** the raw data, an API key or
 Ollama.
