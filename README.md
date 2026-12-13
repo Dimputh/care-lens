@@ -147,19 +147,7 @@ writer. Never commit an API key.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["MEPS survey files<br/>Panels 24 and 25"] --> B["Clean and merge<br/>15,382 people"]
-    B --> C["Needs-care model"]
-    B --> D["Care-gap model"]
-    C --> E["Scores, SHAP reasons,<br/>priority group"]
-    D --> E
-    E --> F["AI writes a<br/>short summary"]
-    F --> G{"Passes every<br/>check?"}
-    G -- yes --> H["Dashboard for<br/>clinician review"]
-    G -- "no, after 3 tries" --> I["Labelled<br/>rule-based note"]
-    I --> H
-```
+![Workflow: survey data is cleaned, two models score each person, the AI drafts a summary, and code checks it before the dashboard](docs/workflow.svg)
 
 **Data.** AHRQ Medical Expenditure Panel Survey (MEPS) public-use files: Panel 24 (2019-2020) and Panel 25 (2020-2021).
 Year-1 answers are the features and year-2 answers are the outcomes. The final dataset has 15,382 people in 7,358
